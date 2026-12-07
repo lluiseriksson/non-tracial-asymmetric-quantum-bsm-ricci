@@ -419,6 +419,48 @@ def run_suite_2():
     # Verify N3_hier_collapse < -498/1000 (arbitrarily close to -1/2 even at N=3!)
     assert heatbath_formula([Fraction(999, 1000), Fraction(9999, 10000000), Fraction(1, 10000000)]) < Fraction(-498, 1000)
     assert heatbath_formula([Fraction(7, 10), Fraction(1, 10), Fraction(1, 10), Fraction(1, 10)]) == Fraction(-1, 40)
+
+    # Suite 2b: Exact N^3 x N^3 rational Choi verification of GENUINE L_sigma(X) = Tr(sigma X)I - X (r_ii = pi_i included!)
+    def choi_Lsigma_inertia(pi, kappa):
+        N = len(pi)
+        def L_s(X):
+            tr_sx = sum(pi[i] * X[i][i] for i in range(N))
+            return [[(tr_sx if i == j else ZERO) - X[i][j] for j in range(N)] for i in range(N)]
+        def mulT(X, Y):
+            return [[sum(X[k][i] * Y[k][j] for k in range(N)) for j in range(N)] for i in range(N)]
+        def Gam(X, Y):
+            LX = L_s(X); LY = L_s(Y); T1 = L_s(mulT(X, Y)); T2 = mulT(LX, Y); T3 = mulT(X, LY)
+            return [[HALF * (T1[i][j] - T2[i][j] - T3[i][j]) for j in range(N)] for i in range(N)]
+        E = [[[[ONE if (i == a and j == b) else ZERO for j in range(N)] for i in range(N)]
+              for b in range(N)] for a in range(N)]
+        LE = [[L_s(E[a][b]) for b in range(N)] for a in range(N)]
+        dim = N * N * N
+        M_d = [[ZERO] * dim for _ in range(dim)]
+        for a in range(N):
+            for b in range(N):
+                for c in range(N):
+                    for dd in range(N):
+                        G = Gam(E[a][b], E[c][dd])
+                        LG = L_s(G); G1 = Gam(LE[a][b], E[c][dd]); G2 = Gam(E[a][b], LE[c][dd])
+                        for p in range(N):
+                            i1 = (a * N + b) * N + p
+                            for q in range(N):
+                                i2 = (c * N + dd) * N + q
+                                M_d[i1][i2] = HALF * (LG[p][q] - G1[p][q] - G2[p][q]) - kappa * G[p][q]
+        return symmetric_ldlt_inertia(M_d)
+
+    lsig_checks = {}
+    for lbl, pi_s, k_lo, k_hi in [
+        ("Lsigma_N2_unif_3_4", [HALF, HALF], Fraction(3, 4), Fraction(76, 100)),
+        ("Lsigma_N3_unif_11_18", [Fraction(1, 3)] * 3, Fraction(11, 18), Fraction(62, 100)),
+        ("Lsigma_N3_6_3_1_17_30", [Fraction(6, 10), Fraction(3, 10), Fraction(1, 10)], Fraction(17, 30), Fraction(57, 100)),
+        ("Lsigma_N3_hier_above_half", [Fraction(999, 1000), Fraction(999, 1000000), Fraction(1, 1000000)], HALF, Fraction(51, 100)),
+    ]:
+        in_lo = choi_Lsigma_inertia(pi_s, k_lo)
+        in_hi = choi_Lsigma_inertia(pi_s, k_hi)
+        assert in_lo[1] == 0 and in_hi[1] >= 1, f"{lbl}: lo={in_lo}, hi={in_hi}"
+        lsig_checks[lbl] = {"k_lo": str(k_lo), "in_lo": list(in_lo), "k_hi": str(k_hi), "in_hi": list(in_hi)}
+    out["suite_2b_genuine_Lsigma_depolarizing"] = lsig_checks
     return out
 
 
@@ -474,6 +516,64 @@ def run_suite_3():
         out["ising_q2"][f"b/a={ratio}"] = {
             "kappa": str(k_pred), "offdiag_min": str(off_min), "zero_mult": z0
         }
+
+    # Suite 3b: Exact 64x64 rational Choi verification of GENUINE non-interacting tensor product L_tens = L_{1,7} (x) I + I (x) L_{1,7}!
+    # Proves kappa(L_tens) == (1+7)/2 == 4 > 0, in sharp contrast to secularized edge-resolved L_{Q_2}(1,7) == -1 < 0!
+    a_t, b_t = ONE, Fraction(7)
+    def kron2(A, B):
+        return [[A[i // 2][j // 2] * B[i % 2][j % 2] for j in range(4)] for i in range(4)]
+    I2 = [[ONE, ZERO], [ZERO, ONE]]
+    E01 = [[ZERO, ONE], [ZERO, ZERO]]
+    E10 = [[ZERO, ZERO], [ONE, ZERO]]
+    jumps_tens = [
+        (a_t, kron2(E01, I2)), (b_t, kron2(E10, I2)),
+        (a_t, kron2(I2, E01)), (b_t, kron2(I2, E10)),
+    ]
+    def matmul4(A, B):
+        return [[sum(A[i][k] * B[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+    def trans4(A):
+        return [[A[j][i] for j in range(4)] for i in range(4)]
+    def L_tens(X):
+        res = [[ZERO] * 4 for _ in range(4)]
+        for rate, L in jumps_tens:
+            LT = trans4(L)
+            LTL = matmul4(LT, L)
+            T1 = matmul4(matmul4(LT, X), L)
+            T2 = matmul4(LTL, X)
+            T3 = matmul4(X, LTL)
+            for i in range(4):
+                for j in range(4):
+                    res[i][j] += rate * (T1[i][j] - HALF * (T2[i][j] + T3[i][j]))
+        return res
+    def Gam_tens(X, Y):
+        LX = L_tens(X); LY = L_tens(Y)
+        T1 = L_tens(matmul4(trans4(X), Y))
+        T2 = matmul4(trans4(LX), Y)
+        T3 = matmul4(trans4(X), LY)
+        return [[HALF * (T1[i][j] - T2[i][j] - T3[i][j]) for j in range(4)] for i in range(4)]
+    E4 = [[[[ONE if (i == a and j == b) else ZERO for j in range(4)] for i in range(4)]
+           for b in range(4)] for a in range(4)]
+    LE4 = [[L_tens(E4[a][b]) for b in range(4)] for a in range(4)]
+    def choi_tens_inertia(kappa):
+        M_d = [[ZERO] * 64 for _ in range(64)]
+        for a in range(4):
+            for b in range(4):
+                for c in range(4):
+                    for dd in range(4):
+                        G = Gam_tens(E4[a][b], E4[c][dd])
+                        LG = L_tens(G); G1 = Gam_tens(LE4[a][b], E4[c][dd]); G2 = Gam_tens(E4[a][b], LE4[c][dd])
+                        for p in range(4):
+                            i1 = (a * 4 + b) * 4 + p
+                            for q in range(4):
+                                i2 = (c * 4 + dd) * 4 + q
+                                M_d[i1][i2] = HALF * (LG[p][q] - G1[p][q] - G2[p][q]) - kappa * G[p][q]
+        return symmetric_ldlt_inertia(M_d)
+    in_t_4 = choi_tens_inertia(Fraction(4))
+    in_t_401 = choi_tens_inertia(Fraction(401, 100))
+    assert in_t_4[1] == 0 and in_t_401[1] >= 1, f"L_tens check failed: {in_t_4}, {in_t_401}"
+    out["suite_3b_genuine_tensor_product_n2_a1_b7"] = {
+        "kappa_exact": "4", "in_at_4": list(in_t_4), "in_at_401_100": list(in_t_401)
+    }
     return out
 
 
@@ -682,6 +782,19 @@ def run_suite_5():
         inert24 = symmetric_ldlt_inertia(S24)
         assert inert24 == (14, 0, 0), f"{label} short shell: got {inert24}"
         phase_checks[label] = {"S0_inertia": list(inert), "S24_inertia": list(inert24)}
+
+    # Tricritical strong-coupling witness at g = 10, SQRT u = 5/6 (z = 25/36 ~= 0.6944):
+    # Long shell Q_vec(L) is STILL strictly positive (14,0,0), while short shell Q_triv(S) has ALREADY flipped negative (13,1,0)!
+    al_tc, be_tc = Fraction(12), Fraction(25, 3)  # g = sqrt(12 * 25/3) = 10, z = (25/3)/12 = 25/36!
+    R_tc = build_RG_R(A_LL, A_SS60, A_LS, A_SL, al_tc, be_tc)
+    S0_tc, _, _ = build_S_and_D_rational(R_tc, 0)
+    S24_tc, _, _ = build_S_and_D_rational(R_tc, 24)
+    in0_tc = symmetric_ldlt_inertia(S0_tc)
+    in24_tc = symmetric_ldlt_inertia(S24_tc)
+    assert in0_tc == (14, 0, 0) and in24_tc == (13, 1, 0), f"Tricritical g=10 witness failed: S0={in0_tc}, S24={in24_tc}"
+    phase_checks["SQRT_g10_z25_36_TRICRITICAL_SHORT_TRIV_BREAKS_FIRST"] = {
+        "S0_inertia": list(in0_tc), "S24_inertia": list(in24_tc)
+    }
     out["wf4_thermal_phase_boundary"] = phase_checks
 
     # 3. Full 48-root F_4(z) Glauber Thermal Enhancement (z=1/5 strictly beats z=1, staying > 0!)

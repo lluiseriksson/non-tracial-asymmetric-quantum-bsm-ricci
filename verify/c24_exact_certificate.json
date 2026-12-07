@@ -1,5 +1,5 @@
 {
-  "master_sha256": "9738f482afbfbf4351e7696bc7bbbd0587450027bd37ea1eb591349953115e56",
+  "master_sha256": "55925f68aa3b25c95ecf51bfbac05467dbec4243e841e81687916f9bc419f4a4",
   "paper_id": "ARR-2026-6FWGPKZRVA9DF9PZ",
   "suite_1_full_choi_vs_absm": {
     "K2_thermal_1_4": {
@@ -357,6 +357,64 @@
         5
       ],
       "kappa": "19/50"
+    },
+    "suite_2b_genuine_Lsigma_depolarizing": {
+      "Lsigma_N2_unif_3_4": {
+        "in_hi": [
+          4,
+          2,
+          2
+        ],
+        "in_lo": [
+          4,
+          0,
+          4
+        ],
+        "k_hi": "19/25",
+        "k_lo": "3/4"
+      },
+      "Lsigma_N3_6_3_1_17_30": {
+        "in_hi": [
+          21,
+          3,
+          3
+        ],
+        "in_lo": [
+          21,
+          0,
+          6
+        ],
+        "k_hi": "57/100",
+        "k_lo": "17/30"
+      },
+      "Lsigma_N3_hier_above_half": {
+        "in_hi": [
+          21,
+          3,
+          3
+        ],
+        "in_lo": [
+          24,
+          0,
+          3
+        ],
+        "k_hi": "51/100",
+        "k_lo": "1/2"
+      },
+      "Lsigma_N3_unif_11_18": {
+        "in_hi": [
+          21,
+          3,
+          3
+        ],
+        "in_lo": [
+          21,
+          0,
+          6
+        ],
+        "k_hi": "31/50",
+        "k_lo": "11/18"
+      }
     }
   },
   "suite_3_thermal_nqubit_and_ising_q2": {
@@ -500,6 +558,19 @@
           "zero_mult": 1
         }
       }
+    },
+    "suite_3b_genuine_tensor_product_n2_a1_b7": {
+      "in_at_4": [
+        24,
+        0,
+        40
+      ],
+      "in_at_401_100": [
+        24,
+        16,
+        24
+      ],
+      "kappa_exact": "4"
     }
   },
   "suite_4_chiral_cycles": {
@@ -739,6 +810,18 @@
           0
         ]
       },
+      "SQRT_g10_z25_36_TRICRITICAL_SHORT_TRIV_BREAKS_FIRST": {
+        "S0_inertia": [
+          14,
+          0,
+          0
+        ],
+        "S24_inertia": [
+          13,
+          1,
+          0
+        ]
+      },
       "SQRT_g27_10_z4761_10000_NEG3": {
         "S0_inertia": [
           11,
@@ -766,7 +849,7 @@
     }
   },
   "suite_6_ast_audit": {
-    "ast_nodes": 9075,
+    "ast_nodes": 10981,
     "status": "ZERO_FLOAT_AST_CLEAN"
   }
 }

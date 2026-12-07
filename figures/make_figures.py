@@ -64,12 +64,12 @@ def make_fig1():
     ax1.set_xlim(0.05, 1.01)
     ax1.set_ylim(-0.56, 0.58)
     ax1.set_xlabel(r"Ground-state population $p = \pi_{\max}$ (2-level Gibbs state)")
-    ax1.set_ylabel(r"Complete curvature $\kappa_{\mathrm{BE}}^{\mathrm{cb}}(\mathcal{L}_\sigma)$")
-    ax1.set_title(r"(a) Thermal Heat-Bath $\mathcal{L}_\sigma$: Tracial Max & $-\frac{1}{2}$ Collapse", pad=8)
+    ax1.set_ylabel(r"Complete curvature $\kappa_{\mathrm{BE}}^{\mathrm{cb}}(\mathcal{L}_{K_N(\pi)})$")
+    ax1.set_title(r"(a) Dephasing-Free $\mathcal{L}_{K_N(\pi)}$: Tracial Max & $-\frac{1}{2}$ Collapse", pad=8)
     ax1.grid(True, alpha=0.22, lw=0.5)
     ax1.legend(loc="lower left", bbox_to_anchor=(0.01, 0.14), frameon=True, framealpha=0.92, ncol=2)
 
-    # --- Panel (b): Sign-Flipping Non-Tensorization of n Independent Thermal Qubits ---
+    # --- Panel (b): Secularized Thermal Hypercube L_{Q_n}(a,b) vs. Tensor Product L_tens ---
     r = np.linspace(1.0, 14.0, 600)
     k1 = 0.5 * (1.0 + r)
     k2 = np.minimum(0.5 * np.ones_like(r), 2.5 - 0.5 * r)
@@ -77,10 +77,10 @@ def make_fig1():
     k4 = np.minimum(0.5 - 0.375 * r, 4.5 - 0.5 * r)
     k_ising = np.minimum(1.0 - 0.5 * r, 3.0 - r)
 
-    ax2.plot(r, k1, color="#1b9e77", lw=2.0, label=r"$n=1$ qubit: $(1+b/a)/2 > 0$")
-    ax2.plot(r, k2, color="#2b6cb0", lw=2.0, label=r"$n=2$ indep.: $\min(\frac{1}{2}, \frac{5}{2}-\frac{b}{2a})$")
-    ax2.plot(r, k3, color="#d95f02", lw=2.0, label=r"$n=3$ indep.: Cartan $2$, coh. kink $12$")
-    ax2.plot(r, k4, color="#7570b3", lw=1.8, label=r"$n=4$ indep.: Cartan $8/7$")
+    ax2.plot(r, k1, color="#1b9e77", lw=2.0, label=r"Tensor $\mathcal{L}_{\mathrm{tens}}$ (all $n$): $(1+b/a)/2 > 0$")
+    ax2.plot(r, k2, color="#2b6cb0", lw=2.0, label=r"Secularized $\mathcal{L}_{Q_2}$: $\min(\frac{1}{2}, \frac{5}{2}-\frac{b}{2a})$")
+    ax2.plot(r, k3, color="#d95f02", lw=2.0, label=r"Secularized $\mathcal{L}_{Q_3}$: Cartan $2$, kink $12$")
+    ax2.plot(r, k4, color="#7570b3", lw=1.8, label=r"Secularized $\mathcal{L}_{Q_4}$: Cartan $8/7$")
     ax2.plot(r, k_ising, color="#c53030", lw=1.8, ls="--", label=r"Ising $Q_2$: $\beta_c=\frac{1}{2}\ln 2$, $\beta_\times=\ln 2$")
 
     ax2.axhline(0.0, color="#333333", lw=0.9, ls="--", zorder=2)
@@ -115,7 +115,7 @@ def make_fig1():
     ax2.set_ylim(-5.6, 3.6)
     ax2.set_xlabel(r"Boltzmann rate ratio $b/a = e^{\beta\Delta}$ (or $e^{2\beta}$ for Ising $Q_2$)")
     ax2.set_ylabel(r"Normalized curvature $\kappa_{\mathrm{BE}}^{\mathrm{cb}} / a$")
-    ax2.set_title(r"(b) Sign-Flipping Non-Tensorization of $\mathcal{L}_{a,b}^{\otimes n}$ & Ising $Q_2$", pad=8)
+    ax2.set_title(r"(b) Secularized $\mathcal{L}_{Q_n}(a,b)$ Collapse vs. Tensor $\mathcal{L}_{\mathrm{tens}}$", pad=8)
     ax2.grid(True, alpha=0.22, lw=0.5)
     ax2.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=7.5)
 
@@ -129,12 +129,32 @@ def P_vec_val(al, be):
              + 21*al**2*be + 48*al**2 - 121*al*be**2 - 163*al*be - 27*al - 63*be - 35)
 
 
+def N_triv_short_val(al, be):
+    # Short-shell det Q_triv(be, al) numerator
+    return (2592*be**4*al**3 + 2592*be**4*al**2 - 2556*be**3*al**4 + 4356*be**3*al**3
+            + 7560*be**3*al**2 + 3456*be**3*al - 3387*be**2*al**3 + 8100*be**2*al**2
+            + 3462*be**2*al + 864*be**2 + 683*be*al**2 + 2592*be*al + 222*be + 666*al)
+
+
 def solve_zc_sqrt(g):
-    # Bisection on u = sqrt(z) in (1e-5, 1.0)
     lo, hi = 1e-5, 1.0
     for _ in range(70):
         mid = 0.5 * (lo + hi)
         if P_vec_val(g / mid, g * mid) < 0.0:
+            lo = mid
+        else:
+            hi = mid
+    u = 0.5 * (lo + hi)
+    return u * u
+
+
+def solve_zc_triv_sqrt(g):
+    if N_triv_short_val(g / 1e-4, g * 1e-4) >= 0.0:
+        return None
+    lo, hi = 1e-4, 1.0
+    for _ in range(70):
+        mid = 0.5 * (lo + hi)
+        if N_triv_short_val(g / mid, g * mid) < 0.0:
             lo = mid
         else:
             hi = mid
@@ -204,53 +224,64 @@ def make_fig2():
     ax1.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=7.9)
 
     # --- Panel (b): Thermal Phase Diagram of Self-Dual W(F_4) RG Bridge G_RG(F_4; g, z) ---
-    gs = np.linspace(0.12, 6.0, 350)
-    zc_sq = np.array([solve_zc_sqrt(g) for g in gs])
-    ax2.plot(gs, zc_sq, color="#2b6cb0", lw=2.1, label=r"SQRT $\det Q_{\mathrm{vec}} = 0$ ($z_c(g)$)")
-    ax2.plot(gs, 1.0 / zc_sq, color="#2b6cb0", lw=2.1, ls="-")
-    ax2.fill_between(gs, zc_sq, np.minimum(1.0 / zc_sq, 3.0), color="#bee3f8", alpha=0.45, zorder=1)
+    gs = np.linspace(0.12, 8.0, 420)
+    zc_vec = np.array([solve_zc_sqrt(g) for g in gs])
+    zc_triv = np.array([solve_zc_triv_sqrt(g) if solve_zc_triv_sqrt(g) is not None else 0.0 for g in gs])
+    zc_eff = np.maximum(zc_vec, zc_triv)
+
+    ax2.plot(gs, zc_vec, color="#2b6cb0", lw=2.0, label=r"SQRT $Q_{\mathrm{vec}}(L)=0$ ($\to\frac{9}{13}$)")
+    ax2.plot(gs, 1.0 / zc_vec, color="#2b6cb0", lw=1.6, ls="-", alpha=0.75)
+
+    mask_t = zc_triv > 0.01
+    ax2.plot(gs[mask_t], zc_triv[mask_t], color="#c53030", lw=2.0, ls="-.", label=r"SQRT $Q_{\mathrm{triv}}(S)=0$ ($\to\frac{71}{72}$)")
+    ax2.plot(gs[mask_t], 1.0 / zc_triv[mask_t], color="#c53030", lw=1.6, ls="-.", alpha=0.75)
+
+    ax2.fill_between(gs, zc_eff, np.minimum(1.0 / zc_eff, 2.6), color="#bee3f8", alpha=0.45, zorder=1)
 
     g_star = (27.0 + math.sqrt(7449.0)) / 192.0
-    gs_gl = np.linspace(g_star + 1e-3, 6.0, 300)
+    gs_gl = np.linspace(g_star + 1e-3, 8.0, 320)
     zc_gl = np.array([solve_zc_glauber(g) for g in gs_gl])
-    ax2.plot(gs_gl, zc_gl, color="#d95f02", lw=1.9, ls="--", label=r"Glauber $\det Q_{\mathrm{vec}} = 0$")
-    ax2.plot(gs_gl, 1.0 / zc_gl, color="#d95f02", lw=1.9, ls="--")
+    ax2.plot(gs_gl, zc_gl, color="#d95f02", lw=1.7, ls="--", label=r"Glauber $Q_{\mathrm{vec}}(L)=0$")
 
-    ax2.axhline(1.0, color="#2f855a", lw=1.0, ls=":", zorder=2)
-    ax2.axhline(9.0 / 13.0, color="#8b0000", lw=1.0, ls="-.", zorder=2)
-    ax2.axhline(13.0 / 9.0, color="#8b0000", lw=1.0, ls="-.", zorder=2)
+    ax2.axhline(1.0, color="#2f855a", lw=0.9, ls=":", zorder=2)
     ax2.axvline(g_star, color="#d95f02", lw=0.9, ls=":", zorder=2)
-    ax2.axvline(2.7, color="#6b46c1", lw=1.0, ls=":", zorder=2)
+    ax2.axvline(2.7, color="#6b46c1", lw=0.95, ls=":", zorder=2)
 
+    # Mark dipole peak g=2.7 and tricritical crossover g_cross ~= 4.42
     zc_27 = solve_zc_sqrt(2.7)
-    ax2.scatter([2.7, 2.7], [zc_27, 1.0 / zc_27], color="#6b46c1", s=34, zorder=6, edgecolor="white", lw=0.7)
+    idx_cross = int(np.argmin(np.abs(zc_vec[mask_t] - zc_triv[mask_t])))
+    g_cross = float(gs[mask_t][idx_cross])
+    z_cross = float(zc_vec[mask_t][idx_cross])
+    ax2.scatter([2.7, g_cross], [zc_27, z_cross], color=["#6b46c1", "#9b2c2c"], s=36, zorder=7, edgecolor="white", lw=0.7)
 
-    ax2.text(3.25, 1.05, r"Positive RG phase ($\kappa > 0$, $z \leftrightarrow 1/z$)",
-             fontsize=7.9, color="#2c5282", fontweight="bold")
-    ax2.text(2.65, 0.075, r"$W(B_3)$ 3D vector-irrep collapse ($\kappa < 0$)",
-             fontsize=7.6, color="#9b2c2c", fontweight="bold")
-    ax2.text(4.35, 0.745, r"$z_c(\infty) = \frac{9}{13}$", fontsize=8.0, color="#8b0000")
-    ax2.text(4.35, 1.495, r"$\frac{13}{9}$", fontsize=8.0, color="#8b0000")
+    ax2.text(2.85, 1.06, r"Positive RG phase ($\kappa > 0$, $z \leftrightarrow 1/z$)",
+             fontsize=7.8, color="#2c5282", fontweight="bold")
     ax2.annotate(
         r"$g_{\mathrm{Glauber}}^* \approx 0.590$" + "\n(all-$T$ positive)",
-        xy=(g_star, 0.08), xytext=(0.78, 1.14),
-        fontsize=7.5, color="#c05621",
+        xy=(g_star, 0.08), xytext=(0.82, 1.32),
+        fontsize=7.4, color="#c05621",
         arrowprops=dict(arrowstyle="->", color="#c05621", lw=0.85),
     )
     ax2.annotate(
-        r"Dipole peak $g = \frac{27}{10}$ ($z_c \approx 0.483$)",
-        xy=(2.7, zc_27), xytext=(2.85, 0.255),
-        fontsize=7.5, color="#553c9a",
+        r"Dipole $g=\frac{27}{10}$ ($z_c\approx 0.483$)",
+        xy=(2.7, zc_27), xytext=(1.75, 0.075),
+        fontsize=7.4, color="#553c9a",
         arrowprops=dict(arrowstyle="->", color="#553c9a", lw=0.85),
     )
+    ax2.annotate(
+        rf"Tricritical $g_{{\times}}\approx {g_cross:.2f}$",
+        xy=(g_cross, z_cross), xytext=(4.85, 0.28),
+        fontsize=7.5, color="#9b2c2c", fontweight="bold",
+        arrowprops=dict(arrowstyle="->", color="#9b2c2c", lw=0.85),
+    )
 
-    ax2.set_xlim(0.12, 6.0)
+    ax2.set_xlim(0.12, 8.0)
     ax2.set_ylim(0.0, 2.55)
     ax2.set_xlabel(r"Inter-shell RG coupling $g$")
     ax2.set_ylabel(r"Boltzmann ratio $z = \pi_L / \pi_S = e^{-\beta\Delta}$")
-    ax2.set_title(r"(b) Self-Dual $W(F_4)$ RG Bridge Thermal Phase Diagram", pad=8)
+    ax2.set_title(r"(b) $W(F_4)$ RG Bridge: $Q_{\mathrm{vec}}(L)$ vs. $Q_{\mathrm{triv}}(S)$ Crossover", pad=8)
     ax2.grid(True, alpha=0.22, lw=0.5)
-    ax2.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=7.8)
+    ax2.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=7.3)
 
     for ext in ("pdf", "png"):
         fig.savefig(OUT / f"fig2_chiral_cycles_and_wf4_thermal_phase_diagram.{ext}")
