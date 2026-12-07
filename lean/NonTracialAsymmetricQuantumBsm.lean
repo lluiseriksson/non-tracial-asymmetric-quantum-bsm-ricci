@@ -1,30 +1,31 @@
 /-!
 # Cycle 24 (`ARR-2026-6FWGPKZRVA9DF9PZ`): Non-Tracial Asymmetric Quantum BSM Curvature
 
-Standalone zero-Mathlib (`Init`-only) Lean 4.36.0 formalization of all 24 core algebraic,
+Standalone zero-Mathlib (`Init`-only) Lean 4.36.0 formalization of all 29 core algebraic,
 matrix-level (`Mat2`), spectral, and sign-dichotomy theorems for:
-  1. Universal Asymmetric / Non-Tracial Quantum BSM Master Equation (`Mat2` Schur identities),
+  1. Universal Asymmetric / Non-Tracial Quantum BSM Master Equation,
   2. Exact Complete Bakry-Emery Curvature, Global Tracial Optimality, and Universal -1/2
-     Negative-Curvature Collapse of Generalized Depolarizing / Heat-Bath Semigroups L_sigma,
-  3. Sign-Flipping Non-Tensorization of n Independent Thermal Qubits L_{a,b}^{otimes n}
+     Negative-Curvature Collapse of Dephasing-Free Complete Thermal Graphs L_{K_N(pi)},
+  3. Secularization-Induced Sign Flip on Thermal Hypercubes L_{Q_n}(a, b)
      across all Hamming weights 0 <= k <= n, plus Universal Ising Q_2(beta) Criticality,
-  4. Exact Chiral Curvature Collapse on C_3(p,1-p), C_4(p,1-p) and All-n Flatness on C_n (n>=5),
-  5. Complete 14D W(B_3) Spectral Identities & Thermal Symmetry-Breaking Phase Boundary
-     det Q_vec(al, be) = 0 on the Self-Dual W(F_4) RG Bridge G_RG(F_4; al, be).
+  4. Exact Chiral Curvature Collapse & Strict Monotonicity on C_3, C_4 and All-n Flatness (n>=5),
+  5. Complete 14D W(B_3) Spectral Identities, Global 2D Positivity Equivalence, and Tricritical
+     Thermal Symmetry-Breaking (Q_vec(L) vs Q_triv(S)) on the Self-Dual W(F_4) RG Bridge.
 
 Zero Mathlib, zero `sorry`, zero custom axioms, zero `native_decide`, `-DwarningAsError=true`.
 -/
 
 namespace NonTracialAsymmetricBsm
 
-/-- Minimal exact 2x2 integer matrix for cleared-denominator Sylvester / PSD proofs. -/
+/-- Minimal exact 2x2 symmetric matrix storing `a11`, `a22`, and exact squared off-diagonal
+    `a12sq = a12^2` (handling irrational square-root factors such as `sqrt(6)*1054` exactly). -/
 structure Mat2 where
   a11 : Int
-  a12 : Int
+  a12sq : Int
   a22 : Int
 
 def Mat2.tr (M : Mat2) : Int := M.a11 + M.a22
-def Mat2.det (M : Mat2) : Int := M.a11 * M.a22 - M.a12 * M.a12
+def Mat2.det (M : Mat2) : Int := M.a11 * M.a22 - M.a12sq
 
 /-- Helper: strict positivity of a*b when a > 0 and b > 0. -/
 private theorem int_mul_pos {x y : Int} (hx : 0 < x) (hy : 0 < y) : 0 < x * y :=
@@ -515,15 +516,17 @@ def wf4TrivDetNum (al be : Int) : Int :=
   + 683 * al * be ^ 2 + 2592 * al * be + 222 * al + 666 * be
 
 /-- Theorem 25 (Unconditional Positivity of det(Q_triv(al, be)) for ALL 0 < be <= al,
-    and Exact Mat2 Matrix-Level Verification at Rational Integer Scaling):
+    and Exact Mat2 Matrix-Level Verification of 384 * Q_triv(1, 1)):
     Pairing the only two negative terms against larger positive terms via al >= be > 0:
       2592*al^4*be^3 - 2556*al^3*be^4 = al^3*be^3*(2592*(al - be) + 36*be) > 0,
       7560*al^3*be^2 - 3387*al^2*be^3 = al^2*be^2*(7560*(al - be) + 4173*be) > 0.
-    Also verifies Mat2.tr and Mat2.det directly for the cleared Q_triv matrix at (al, be) = (1, 1). -/
+    Also verifies Mat2.tr and Mat2.det directly for the exact cleared matrix 384 * Q_triv(1, 1),
+    whose entries are a11 = 3458, a22 = 3660, a12^2 = 6 * 1054^2 = 6665496, giving
+    det(384 * Q_triv(1, 1)) = 5990784 = 192 * wf4TrivDetNum 1 1 > 0. -/
 theorem thm25_wf4_qtriv_det_positive (al be : Int) (hbe : 0 < be) (hal : be ≤ al) :
     0 < wf4TrivDetNum al be ∧
-    let M11 : Mat2 := { a11 := 3478, a12 := -2578, a22 := 3498 }
-    0 < M11.tr ∧ 0 < M11.det := by
+    let M11 : Mat2 := { a11 := 3458, a12sq := 6 * 1054 * 1054, a22 := 3660 }
+    0 < M11.tr ∧ M11.det = 192 * wf4TrivDetNum 1 1 ∧ 0 < M11.det := by
   have hd : 0 ≤ al - be := by omega
   have halpos : 0 < al := by omega
   have ha2 : 0 < al * al := int_mul_pos halpos halpos
@@ -550,8 +553,9 @@ theorem thm25_wf4_qtriv_det_positive (al be : Int) (hbe : 0 < be) (hal : be ≤ 
       + 3462 * ((al * al) * be) + 864 * (al * al)
       + 683 * (al * (be * be)) + 2592 * (al * be) + 222 * al + 666 * be := by
     unfold wf4TrivDetNum; grind
-  refine ⟨by omega, ?_, ?_⟩
+  refine ⟨by omega, ?_, ?_, ?_⟩
   · unfold Mat2.tr; decide
+  · unfold Mat2.det wf4TrivDetNum; decide
   · unfold Mat2.det; decide
 
 /-- Theorem 26 (Exact Linear Separator al = 2*be + 6/5 and Global 2D Glauber Positivity):
