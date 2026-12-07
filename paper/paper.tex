@@ -1,0 +1,527 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!70!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Sharm}{S_{\mathrm{harm}}}
+\newcommand{\kcb}{\kappa_{\mathrm{BE}}^{\mathrm{cb}}}
+\newcommand{\kcl}{\kappa_{\mathrm{BE}}^{\mathrm{cl}}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Rbb}{\mathbb{R}}
+\newcommand{\Cbb}{\mathbb{C}}
+\newcommand{\Qbb}{\mathbb{Q}}
+\newcommand{\Zbb}{\mathbb{Z}}
+
+\title{\textbf{The Asymmetric Non-Tracial Quantum Bochner--Sherman--Morrison Master Equation:}\\[4pt]
+\large Negative-Curvature Collapse of Thermal Heat-Bath Semigroups, Sign-Flipping Non-Tensorization of Independent Thermal Qubits, Chiral Cycle Flatness, and $W(F_4)$ Thermal Symmetry Breaking}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every exact closed-form evaluation of complete quantum Bakry--\'Emery Ricci curvature $\kcb(\Lcal)$ on finite-state diagonal-basis Davies semigroups has heretofore been restricted to the infinite-temperature, symmetric-rate tracial regime ($r_{ij}=r_{ji}$, invariant state $\sigma=I/N$). We break this tracial barrier completely by establishing the \emph{Universal Asymmetric / Non-Tracial Quantum Bochner--Sherman--Morrison (ABSM) Master Equation} for arbitrary directed non-negative transition rates $r_{ij}\ge 0$---assuming neither rate symmetry nor detailed balance---and deriving four sharp structural consequences:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Universal Asymmetric BSM Decomposition (Theorem~\ref{thm:absm}):} For any finite-state diagonal-basis Davies generator $\Lcal_R(X)=\sum_{i\neq j} r_{ij}(E_{ij}XE_{ji}-\tfrac{1}{2}\{E_{ii},X\})$, the full $N^3\times N^3$ complete-positivity Choi pair $(\Mcal_\Gamma,\Mcal_{\Gamma_2})$ decomposes orthogonally into $N$ Cartan--coherence Schur-complement blocks $M^{(w)}(R)$ ($\deg_{\mathrm{out}}(w)\times\deg_{\mathrm{out}}(w)$) governed by the local $2$-cycle reciprocities $\rho_i:=(R^2)_{ii}=\sum_{m\neq i} r_{im}r_{mi}$ and the global harmonic reciprocity sum $\Sharm(R):=\sum_{m\in V}\rho_m^{-1}$ (with exact singular limit when $\exists m:\rho_m=0$), together with $N(N-1)^2$ pure $1\times 1$ off-diagonal coherence scalars $\kappa_{a,b,p}(R)=d_a+\tfrac{1}{2}(d_b-d_p)+(R^2)_{pb}/(2r_{pb})$.
+\item \textbf{Negative-Curvature Collapse of Thermal Heat-Bath Semigroups (Theorem~\ref{thm:heatbath}):} For the generalized depolarizing (heat-bath) semigroup $\Lcal_\sigma(X)=\Tr(\sigma X)I-X$ ($r_{ij}=\pi_j$) with arbitrary full-rank state $\sigma=\diag(\pi_1,\dots,\pi_N)\in\Delta_{N-1}^\circ$, we prove the exact closed-form law
+\[
+\kcb(\Lcal_\sigma) \;=\; \frac{1}{2} - \pi_{\max} + \frac{2}{(1-\pi_{\max})\sum_{m=1}^N \frac{1}{\pi_m(1-\pi_m)}}.
+\]
+While $\kcb(\Lcal_\sigma)\equiv +\tfrac{1}{2}$ for every qubit ($N=2$) and classically $\kcl(\Lcal_\sigma)=\tfrac{1}{2}+\pi_{\min}>\tfrac{1}{2}$ always, for \emph{every} $N\ge 3$ the curvature is uniquely maximized at the tracial state $\sigma=I/N$ ($\kappa_{\max}(N)=\tfrac{1}{2}-\tfrac{1}{N}+\tfrac{2}{N^2}$) yet has \emph{universal negative infimum} $\inf_{\sigma\in\Delta_{N-1}^\circ}\kcb(\Lcal_\sigma)=-\tfrac{1}{2}$ (attained along hierarchical low-temperature states, and negative on every $2$-level Gibbs state above an explicit threshold $p_c(N)\in(\tfrac{1}{2},1)$).
+\item \textbf{Sign-Flipping Non-Tensorization of Independent Thermal Qubits \& Universal Ising $Q_2$ Criticality (Theorem~\ref{thm:nqubit}):} A single thermal qubit $\Lcal_{a,b}$ ($r_{01}=a>0$, $r_{10}=b\ge a$) has $\kcb(\Lcal_{a,b})=\tfrac{a+b}{2}>0$ unconditionally. Yet the tensor product of $n\ge 2$ \emph{completely independent, non-interacting} thermal qubits satisfies, across all Hamming weights $0\le k\le n$,
+\[
+\kcb(\Lcal_{a,b}^{\otimes n}) \;=\; \min\!\left(\frac{a}{2}-\left(\frac{1}{2}-\frac{1}{2^{n-1}}\right)b,\;\; \left(n+\frac{1}{2}\right)a-\frac{1}{2}b\right),
+\]
+flipping \emph{strictly negative} already at $n=2$ for $b/a>5$ (via pure $1\times 1$ coherence) and for every $n\ge 3$ at the exponentially shrinking threshold $(b/a)_c(n)=\tfrac{2^{n-1}}{2^{n-1}-1}$ (with coherence crossover at $(b/a)_\times(n)=n\cdot 2^{n-1}$). For the interacting $2$-spin Ising model $Q_2(\beta)$, every detailed-balance dynamics ($b/a=e^{2\beta}$: Glauber, SQRT, Metropolis) shares the universal critical point $\beta_c(Q_2)=\tfrac{1}{2}\ln 2$ and coherence crossover $\beta_\times(Q_2)=\ln 2$.
+\item \textbf{Chiral Cycle Collapse \& $W(F_4)$ Thermal Symmetry Breaking (Theorems~\ref{thm:chiral}--\ref{thm:wf4}):} On driven non-reversible cycles $\vec{C}_n(p,1-p)$, chirality bias strictly destroys curvature on $\vec{C}_3$ ($\sim 3pq$) and $\vec{C}_4$ ($\sim 8p^2q^2$) and leaves $\vec{C}_n$ identically flat ($\kcb\equiv 0$ via exact rank-$1$ factorization) for all $n\ge 5$. On the $48$-root self-dual $W(F_4)$ renormalization-group bridge $G_{\mathrm{RG}}(F_4;\alpha,\beta)$, complete $14$-dimensional $W(B_3)$ diagonalization reveals exact $z\leftrightarrow 1/z$ thermal duality and a thermal symmetry-breaking transition driven by the $3$-dimensional vector irrep $Q_{\mathrm{vec}}$ (asymptotic rational threshold $z_c(\infty)=\tfrac{9}{13}$ under SQRT rates; unconditional all-temperature positivity for $g<\tfrac{27+\sqrt{7449}}{192}\approx 0.590$ under Glauber rates), sharply contrasting with monotonic thermal curvature enhancement on the full $48$-root $F_4(z)$ system.
+\end{enumerate}
+All results are dual-verified by $24$ standalone zero-Mathlib Lean~4.36.0 theorems (compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero custom axioms) and an AST-audited zero-float exact $\Qbb$ Python suite ($6/6$ suites, including direct $N^3\times N^3$ rational Choi verification and exact $14\times 14$ $LDL^T$ inertia certificates).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Bakry--\'Emery curvature~\cite{BakryEmery1985} and its non-commutative completely bounded extension $\kcb(\Lcal)$~\cite{LiJungeLaRacuente2020,BrannanGaoJunge2022,WirthZhang2021,WirthZhang2023} govern modified logarithmic Sobolev inequalities (MLSI), complete gradient estimates, and thermalization rates of quantum Markov semigroups $P_t=e^{t\Lcal}$ on finite-dimensional matrix algebras $M_N(\Cbb)$. For diagonal-basis Davies generators of the form
+\begin{equation}\label{eq:davies}
+\Lcal_R(X) \;=\; \sum_{i\neq j} r_{ij}\!\left(E_{ij} X E_{ji} - \frac{1}{2}\{E_{ii},X\}\right), \qquad r_{ij}\ge 0,\quad r_{ii}:=0,
+\end{equation}
+previous work established a nonlocal Quantum Bochner--Sherman--Morrison (BSM) formula under the \emph{symmetric-rate tracial} assumption $r_{ij}=r_{ji}$~\cite{ErikssonC18}, enabling exact classifications across all nine Cartan--Killing root systems~\cite{ErikssonC19,ErikssonC23}, distance-regular graphs, and self-dual $W(F_4)$ renormalization-group (RG) bridges~\cite{ErikssonC23}.
+
+Yet physical open quantum systems in thermal equilibrium at finite inverse temperature $\beta>0$ are \emph{never} tracial: detailed balance with respect to a non-uniform Gibbs state $\sigma_\beta=\diag(\pi_1,\dots,\pi_N)$ ($\pi_i>0$, $\sum_i\pi_i=1$) enforces
+\begin{equation}\label{eq:db}
+\pi_i\, r_{ij} \;=\; \pi_j\, r_{ji} \qquad (i\neq j),
+\end{equation}
+so $r_{ij}\neq r_{ji}$ whenever $\pi_i\neq\pi_j$, and driven nonequilibrium Markov semigroups violate~\eqref{eq:db} altogether. Because $\Lcal_R$ in~\eqref{eq:davies} is simultaneously GNS- and KMS-symmetric whenever~\eqref{eq:db} holds (every off-diagonal matrix unit $E_{ab}$, $a\neq b$, is an exact eigenvector $\Lcal_R(E_{ab})=-\tfrac{1}{2}(d_a+d_b)E_{ab}$ with real eigenvalue, where $d_a:=\sum_{j\neq a} r_{aj}$ is the out-degree), a fundamental question arises:
+\begin{quote}
+\emph{How does complete quantum Bakry--\'Emery curvature $\kcb(\Lcal_R)$ behave once rate symmetry $r_{ij}=r_{ji}$ is dropped---at finite temperature $\beta>0$ and under non-reversible driving?}
+\end{quote}
+
+In this paper we answer this question completely. First, we prove that the entire $N^3\times N^3$ complete-positivity Choi operator $(\Mcal_\Gamma,\Mcal_{\Gamma_2})$ of~\eqref{eq:davies} still admits an \emph{exact} orthogonal block diagonalization and rank-$1$ Sherman--Morrison Schur reduction for \emph{arbitrary} non-negative directed rates $r_{ij}\ge 0$ (Theorem~\ref{thm:absm}). The tracial vertex degree squared is replaced by the \emph{local $2$-cycle reciprocity} $\rho_i:=(R^2)_{ii}=\sum_{m\neq i} r_{im}r_{mi}$ and its global harmonic sum $\Sharm(R):=\sum_{m\in V}\rho_m^{-1}$. Second, applying this master equation uncovers four striking non-tracial quantum phenomena that have no classical counterpart:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Thermal collapse of the simplest quantum semigroup (Section~\ref{sec:heatbath}):} The generalized depolarizing / heat-bath semigroup $\Lcal_\sigma(X)=\Tr(\sigma X)I-X$ (spectral gap $\lambda_{\mathrm{gap}}\equiv 1$, classical Bakry--\'Emery curvature $\kcl(\Lcal_\sigma)=\tfrac{1}{2}+\pi_{\min}>\tfrac{1}{2}$) has exact closed-form complete curvature $\kcb(\Lcal_\sigma)=\tfrac{1}{2}-\pi_{\max}+\tfrac{2}{(1-\pi_{\max})\Sharm(\pi)}$. For $N=2$ it is identically $+\tfrac{1}{2}$, whereas for every $N\ge 3$ it is uniquely maximized at the tracial state $\sigma=I/N$ and collapses all the way to $\inf_{\sigma}\kcb(\Lcal_\sigma)=-\tfrac{1}{2}$ along hierarchical low-temperature Gibbs states!
+\item \textbf{Sign-flipping non-tensorization of independent thermal qubits (Section~\ref{sec:nqubit}):} Classical $\operatorname{CD}(\kappa,\infty)$ tensorizes identically, and tracial $n$-qubit hypercubes decay exponentially while remaining strictly positive ($\kcb(Q_n)=2^{-n}>0$~\cite{ErikssonC18}). At \emph{any} finite temperature $\beta>0$, however, tensoring $n$ completely non-interacting thermal qubits $\Lcal_{a,b}$ (each with $\kcb(\Lcal_{a,b})=\tfrac{a+b}{2}>0$) drives $\kcb(\Lcal_{a,b}^{\otimes n})$ \emph{strictly negative}---for $n=2$ via pure $1\times 1$ coherence at $b/a>5$, and for $n\ge 3$ via the ground-state Cartan block at exponentially small $(b/a)_c(n)=\tfrac{2^{n-1}}{2^{n-1}-1}$.
+\item \textbf{Chiral destruction and flatness (Section~\ref{sec:chiral}):} Breaking detailed balance on directed cycles $\vec{C}_n(p,1-p)$ monotonically destroys curvature on $\vec{C}_3$ and $\vec{C}_4$ down to $0$ at the unidirectional limit $p=1$ ($\rho_i=0$), and yields exact rank-$1$ flatness $\kcb(\vec{C}_n(p,1-p))\equiv 0$ for all $n\ge 5$ and all $p\in[0,1]$.
+\item \textbf{$W(F_4)$ thermal symmetry breaking vs.\ full $F_4$ enhancement (Section~\ref{sec:wf4}):} On the self-dual $48$-root $W(F_4)$ RG bridge $G_{\mathrm{RG}}(F_4;\alpha,\beta)$ introduced in~\cite{ErikssonC23}, exact $14$-dimensional $W(B_3)$ diagonalization proves $z\leftrightarrow 1/z$ thermal duality and a symmetry-breaking phase transition in the $3$-dimensional vector irrep $Q_{\mathrm{vec}}$ with exact asymptotic threshold $z_c(\infty)=\tfrac{9}{13}$, plus an unconditional all-temperature Glauber positivity regime $g<g_{\mathrm{Glauber}}^*=\tfrac{27+\sqrt{7449}}{192}$, contrasting sharply with thermal curvature enhancement on the full $F_4(z)$ root system.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\caption{Summary of exact non-tracial complete Bakry--\'Emery curvature laws established in this paper (all verified in Lean~4.36.0 and AST-clean zero-float $\Qbb$ arithmetic).}\label{tab:summary}
+\vspace{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Family} & \textbf{Exact $\kcb(\Lcal_R)$ / Phase Law} & \textbf{Critical / Extremal Points} & \textbf{Classical $\kcl$ / Dual} \\
+\midrule
+Heat-Bath ($N=2$) & $\equiv +\tfrac{1}{2}$ ($\forall\sigma\in\Delta_1^\circ$) & Constant $+\tfrac{1}{2}$ & $\tfrac{1}{2}+\pi_{\min}>\tfrac{1}{2}$ \\
+Heat-Bath ($N\ge 3$) & $\tfrac{1}{2}-\pi_{\max}+\tfrac{2}{(1-\pi_{\max})\Sharm(\pi)}$ & Max $\sigma=\tfrac{I}{N}$; $\inf_\sigma = -\tfrac{1}{2}$ & Always $>\tfrac{1}{2}$ \\
+Indep.\ $\Lcal_{a,b}^{\otimes n}$ & $\min\!\big(\tfrac{a}{2}-(\tfrac{1}{2}-2^{1-n})b,\,(n+\tfrac{1}{2})a-\tfrac{b}{2}\big)$ & $n=2$: $5$; $n\ge 3$: $\tfrac{2^{n-1}}{2^{n-1}-1}$; kink $n2^{n-1}$ & $\tfrac{3a+b}{2}>0$ (tensorizes) \\
+Ising $Q_2(\beta)$ & $a(\beta)\min\!\big(1-\tfrac{1}{2}e^{2\beta},\,3-e^{2\beta}\big)$ & $\beta_c=\tfrac{1}{2}\ln 2$, $\beta_\times=\ln 2$ & Positive at low $\beta$ \\
+Chiral $\vec{C}_3,\vec{C}_4$ & Exact $\mathrm{tr},\det$ in $s=pq$ & $\vec{C}_3\sim 3pq$, $\vec{C}_4\sim 8p^2q^2\to 0$ & Peak at $p=\tfrac{1}{2}$ \\
+Chiral $\vec{C}_n$ ($n\ge 5$) & $\equiv 0$ ($\forall p\in[0,1]$, rank-$1$ $M^{(0)}$) & Identically flat & $\equiv 0$ \\
+$G_{\mathrm{RG}}(F_4)$ SQRT & $14$D $W(B_3)$; $\det Q_{\mathrm{vec}}=0$ & $z_c(\infty)=\tfrac{9}{13}$; $z_c(\tfrac{27}{10})\approx 0.483$ & $z\leftrightarrow 1/z$ self-dual \\
+$G_{\mathrm{RG}}(F_4)$ Glauber & $14$D $W(B_3)$; $\det Q_{\mathrm{vec}}=0$ & All-$T$ pos.\ iff $g<\tfrac{27+\sqrt{7449}}{192}$ & Vs.\ full $F_4(z)$ gain \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries: Complete Bakry--\'Emery Curvature and the Choi Matrix}\label{sec:prelim}
+
+Let $V=\{0,\dots,N-1\}$ with $N\ge 2$, and let $R=(r_{ij})_{i,j\in V}$ be any matrix of non-negative transition rates with $r_{ii}=0$. Define the out-degrees $d_i:=\sum_{j\neq i} r_{ij}$, out-neighborhoods $N^+(i):=\{j\neq i : r_{ij}>0\}$, and local $2$-cycle reciprocities
+\begin{equation}\label{eq:rho}
+\rho_i \;:=\; (R^2)_{ii} \;=\; \sum_{m\neq i} r_{im}\, r_{mi} \;\ge\; 0.
+\end{equation}
+The diagonal-basis Heisenberg Lindblad (Davies) generator $\Lcal_R: M_N(\Cbb)\to M_N(\Cbb)$ in~\eqref{eq:davies} satisfies $\Lcal_R(I)=0$, preserves the Cartan subalgebra $\mathcal{D}=\operatorname{span}\{E_{ii}\}$, and acts on matrix units $E_{ab}$ by
+\begin{equation}\label{eq:Laction}
+\Lcal_R(E_{aa}) \;=\; \sum_{i\neq a} r_{ia} E_{ii} - d_a E_{aa}, \qquad
+\Lcal_R(E_{ab}) \;=\; -\frac{d_a+d_b}{2}\, E_{ab} \quad (a\neq b).
+\end{equation}
+Notice that~\eqref{eq:Laction} holds for \emph{arbitrary} directed rates $R$, with no symmetry assumption. The carr\'e du champ and iterated carr\'e du champ sesquilinear forms are defined on $M_N(\Cbb)\otimes M_d(\Cbb)$ (extending $\Lcal_R$ as $\Lcal_R\otimes\mathrm{id}_d$) by
+\begin{align}
+2\Gamma(X,Y) &\;:=\; \Lcal_R(X^*Y) - \Lcal_R(X)^*Y - X^*\Lcal_R(Y), \label{eq:Gamma}\\
+2\Gamma_2(X,Y) &\;:=\; \Lcal_R(\Gamma(X,Y)) - \Gamma(\Lcal_R(X),Y) - \Gamma(X,\Lcal_R(Y)). \label{eq:Gamma2}
+\end{align}
+
+\begin{definition}[Complete Bakry--\'Emery Curvature]\label{def:kcb}
+The generator $\Lcal_R$ satisfies complete Bakry--\'Emery curvature $\mathrm{CD}_{\mathrm{cb}}(\kappa,\infty)$ if $\Gamma_2(X,X)\ge \kappa\,\Gamma(X,X)$ in $M_N(\Cbb)\otimes M_d(\Cbb)$ for all $d\ge 1$ and all $X\in M_N(\Cbb)\otimes M_d(\Cbb)$. The optimal constant is $\kcb(\Lcal_R):=\sup\{\kappa\in\Rbb : \mathrm{CD}_{\mathrm{cb}}(\kappa,\infty)\text{ holds}\}$.
+\end{definition}
+
+Expanding $X=\sum_{a,b} E_{ab}\otimes X_{ab}$ and evaluating $\langle\psi,(\Gamma_2-\kappa\Gamma)(X,X)\psi\rangle$ for arbitrary $\psi=\sum_p e_p\otimes\psi_p\in\Cbb^N\otimes\Cbb^d$ gives
+\[
+\langle\psi,F(X,X)\psi\rangle \;=\; \sum_{k=1}^d \sum_{a,b,p}\sum_{c,d',q} F(E_{ab},E_{cd'})_{pq}\, \overline{(X_{ab}\psi_p)_k}\, (X_{cd'}\psi_q)_k
+\]
+for $F\in\{\Gamma,\Gamma_2\}$. Since the vectors $w_{(a,b,p)}:=(X_{ab}\psi_p)_k\in\Cbb$ can be chosen completely freely across all $N^3$ triples $(a,b,p)\in V^3$ (already at $d=1$), $\mathrm{CD}_{\mathrm{cb}}(\kappa,\infty)$ is equivalent to positive semidefiniteness of the $N^3\times N^3$ real symmetric Choi operator pencil $\Mcal_{\Gamma_2}-\kappa\,\Mcal_\Gamma\succeq 0$, where
+\begin{equation}\label{eq:choi}
+(\Mcal_\Gamma)_{(a,b,p),(c,d',q)} \;:=\; \Gamma(E_{ab},E_{cd'})_{pq}, \qquad
+(\Mcal_{\Gamma_2})_{(a,b,p),(c,d',q)} \;:=\; \Gamma_2(E_{ab},E_{cd'})_{pq}.
+\end{equation}
+
+\section{The Universal Asymmetric Non-Tracial Quantum BSM Master Equation}\label{sec:absm}
+
+We now prove that for \emph{every} directed rate matrix $R=(r_{ij})_{i\neq j}\ge 0$, the $N^3\times N^3$ Choi pencil~\eqref{eq:choi} decouples orthogonally into $N$ Schur-reduced Cartan blocks and $N(N-1)^2$ pure $1\times 1$ coherence sectors.
+
+\begin{theorem}[Universal Asymmetric / Non-Tracial Quantum BSM Master Equation]\label{thm:absm}
+Let $R=(r_{ij})_{i\neq j}\ge 0$ be any finite-state transition-rate matrix with out-degrees $d_i=\sum_{j\neq i} r_{ij}$, $2$-cycle reciprocities $\rho_i=(R^2)_{ii}$, and at least one positive rate. Define the nonlocal reciprocity factor at each vertex $w\in V$ by
+\begin{equation}\label{eq:coeffw}
+\theta_w(R) \;:=\; \begin{cases}
+0, & \rho_w = 0,\\[4pt]
+\dfrac{1}{\rho_w}, & \rho_w > 0 \text{ and } \exists\, m\neq w \text{ with } \rho_m = 0,\\[8pt]
+\dfrac{1}{\rho_w} - \dfrac{1}{\rho_w^2\,\Sharm(R)}, & \rho_m > 0\ \forall m\in V, \quad \Sharm(R):=\displaystyle\sum_{m\in V}\frac{1}{\rho_m}.
+\end{cases}
+\end{equation}
+Then the $N^3\times N^3$ Choi pencil $(\Mcal_\Gamma,\Mcal_{\Gamma_2})$ decomposes orthogonally into:
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{$N$ Cartan--coherence vertex blocks $M^{(w)}(R)$ ($w\in V$):} For each $w\in V$ with $|N^+(w)|>0$, $M^{(w)}(R)$ is the $|N^+(w)|\times |N^+(w)|$ real symmetric matrix indexed by $j,j'\in N^+(w)$ given by
+\begin{equation}\label{eq:Mw}
+M^{(w)}(R) \;=\; M_{\mathrm{bare}}^{(w)}(R) \;-\; \sum_{\substack{k\notin \{w\}\cup N^+(w)\\ (R^2)_{wk}>0}} \frac{2}{(R^2)_{wk}}\, v^{(w,k)}(v^{(w,k)})^T \;-\; 2\,\theta_w(R)\, u^{(w)}(u^{(w)})^T,
+\end{equation}
+where the $1$-hop bare matrix $M_{\mathrm{bare}}^{(w)}(R)$ has entries
+\begin{align}
+\big(M_{\mathrm{bare}}^{(w)}\big)_{jj} &\;=\; \frac{3d_j - d_w}{2} + r_{wj} + \frac{(R^2)_{wj}}{2r_{wj}}, \label{eq:Mbare_diag}\\
+\big(M_{\mathrm{bare}}^{(w)}\big)_{jj'} &\;=\; \frac{r_{wj}r_{wj'} - r_{wj}r_{jj'} - r_{wj'}r_{j'j}}{\sqrt{r_{wj}r_{wj'}}} \qquad (j\neq j'), \label{eq:Mbare_off}
+\end{align}
+and the $2$-hop and nonlocal coherence rank-$1$ vectors have coordinates
+\begin{equation}\label{eq:vu}
+v_j^{(w,k)} \;=\; \sqrt{r_{wj}}\, r_{jk}, \qquad u_j^{(w)} \;=\; \sqrt{r_{wj}}\, r_{jw} \qquad (j\in N^+(w)).
+\end{equation}
+Equivalently, in square-root-free rational congruence form $S^{(w)}(R):=D_w^{1/2}M^{(w)}(R)D_w^{1/2}$ with $D_w:=\diag(r_{wj})_{j\in N^+(w)}$, the pencil $M^{(w)}(R)-\kappa I$ has the exact same Sylvester inertia as $S^{(w)}(R)-\kappa D_w$.
+\item \textbf{$N(N-1)^2$ pure $1\times 1$ off-diagonal coherence sectors:} Each triple $(a,b,p)\in V^3$ with $a\neq b$, $p\neq b$, and $r_{pb}>0$ decouples as a $1\times 1$ block with exact curvature eigenvalue
+\begin{equation}\label{eq:off1x1}
+\kappa_{a,b,p}(R) \;=\; d_a + \frac{d_b - d_p}{2} + \frac{(R^2)_{pb}}{2r_{pb}}.
+\end{equation}
+\end{enumerate}
+Consequently, whenever $\Mcal_\Gamma\neq 0$,
+\begin{equation}\label{eq:kcb_min}
+\kcb(\Lcal_R) \;=\; \min\!\left(\min_{\substack{w\in V\\ |N^+(w)|>0}} \lambda_{\min}\!\big(M^{(w)}(R)\big),\;\; \min_{\substack{a\neq b,\ p\neq b\\ r_{pb}>0}} \kappa_{a,b,p}(R)\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We compute $\Gamma(E_{ab},E_{cd'})$ and $\Gamma_2(E_{ab},E_{cd'})$ directly from~\eqref{eq:Laction}--\eqref{eq:Gamma2}.
+First, $E_{ab}^*E_{cd'}=\delta_{ac}E_{bd'}$.
+
+\emph{Case 1: Pure off-diagonal triples $(a,b,p)$ with $a\neq b$ and $p\neq b$.}
+For any $(c,d',q)$ with $c=d'$, $E_{ab}^*E_{cc}=\delta_{ac}E_{bc}$ ($b\neq c$) is strictly off-diagonal, so $\Gamma(E_{ab},E_{cc})$ has nonzero $(p,q)$ entry only at $(p,q)=(b,c)$ (requiring $p=b$). Similarly, for $c\neq d'$ with $d'\neq b$, $E_{ab}^*E_{cd'}=\delta_{ac}E_{bd'}$ is supported solely on $(b,d')$, so $(a,b,p)$ with $p\neq b$ decouples identically from every other triple. On $(a,b,p)$ itself, $E_{ab}^*E_{ab}=E_{bb}$ and~\eqref{eq:Laction} give
+\[
+\Gamma(E_{ab},E_{ab}) \;=\; \frac{1}{2}\big(\Lcal_R(E_{bb}) + (d_a+d_b)E_{bb}\big) \;=\; \frac{1}{2}\sum_{i\neq b} r_{ib} E_{ii} + \frac{d_a}{2} E_{bb},
+\]
+so $\Gamma(E_{ab},E_{ab})_{pp}=\tfrac{1}{2}r_{pb}$ ($p\neq b$). Applying $\Lcal_R$ once more and using $\Lcal_R(E_{ab})=-\tfrac{d_a+d_b}{2}E_{ab}$ yields
+\begin{align*}
+2\Gamma_2(E_{ab},E_{ab})_{pp} &\;=\; \Lcal_R(\Gamma(E_{ab},E_{ab}))_{pp} + (d_a+d_b)\Gamma(E_{ab},E_{ab})_{pp} \\
+&\;=\; \frac{1}{2}\!\left(\sum_{k\neq p,b} r_{pk}r_{kb} + (2d_a + d_b - d_p)r_{pb}\right).
+\end{align*}
+Dividing by $2\Gamma(E_{ab},E_{ab})_{pp}=r_{pb}$ produces~\eqref{eq:off1x1}. (Notice that $a=p\neq b$ gives $\tfrac{d_p+d_b}{2}+\tfrac{(R^2)_{pb}}{2r_{pb}}$, which is the exact same formula.)
+
+\emph{Case 2: Cartan--coherence block $\mathcal{B}^{(w)}$ ($w\in V$).}
+The remaining triples partition cleanly by vertex $w\in V$ into the $(2N-1)$-dimensional subspaces
+\[
+\mathcal{B}^{(w)} \;:=\; \operatorname{span}\!\big(\{(j,j,w): j\in V\} \;\cup\; \{(w,m,m): m\in V\setminus\{w\}\}\big).
+\]
+Direct evaluation of~\eqref{eq:Gamma} shows that the constant vector $\mathbf{1}_w:=\sum_{j\in V} e_{(j,j,w)}$ lies in $\ker\Mcal_\Gamma\cap\ker\Mcal_{\Gamma_2}$. Modulo $\mathbf{1}_w$, introduce the $(2N-2)$-element basis consisting of:
+(i) active neighbors $e_j:=e_{(j,j,w)}$ ($j\in N^+(w)$);
+(ii) non-neighbors $n_k:=e_{(k,k,w)}$ ($k\notin \{w\}\cup N^+(w)$); and
+(iii) coherence difference modes $k_m:=e_{(w,m,m)}-e_{(w,w,w)}$ ($m\in V\setminus\{w\}$).
+In this basis, $\Mcal_\Gamma|_{\mathcal{B}^{(w)}/\mathbf{1}_w} = \diag\!\big((\tfrac{1}{2}r_{wj})_{j\in N^+(w)},\; 0,\; 0\big)$, so the active range is purely $\operatorname{span}\{e_j : j\in N^+(w)\}$ while $\ker\Mcal_\Gamma$ is spanned by $\{n_k\}$ and $\{k_m\}$. Evaluating $\Mcal_{\Gamma_2}$ in this basis via~\eqref{eq:Laction}--\eqref{eq:Gamma2} yields exact block separation inside $\ker\Mcal_\Gamma$:
+\begin{align*}
+(\Mcal_{\Gamma_2})_{n_k, n_{k'}} &= \tfrac{1}{4}\delta_{kk'}(R^2)_{wk}, &
+(\Mcal_{\Gamma_2})_{n_k, k_m} &= 0, \\
+(\Mcal_{\Gamma_2})_{k_m, k_{m'}} &= \tfrac{1}{4}(\delta_{mm'}\rho_m + \rho_w), &
+(\Mcal_{\Gamma_2})_{e_j, n_k} &= -\tfrac{1}{2} r_{wj} r_{jk}, &
+(\Mcal_{\Gamma_2})_{e_j, k_m} &= +\tfrac{1}{2} r_{wj} r_{jw},
+\end{align*}
+while the active block $(\Mcal_{\Gamma_2})_{e_j,e_{j'}}$ equals $\tfrac{1}{2}(S_{\mathrm{bare}}^{(w)})_{jj'}$ with $S_{\mathrm{bare}}^{(w)}=D_w^{1/2}M_{\mathrm{bare}}^{(w)}D_w^{1/2}$ given by~\eqref{eq:Mbare_diag}--\eqref{eq:Mbare_off}.
+
+Taking the Schur complement of the kernel block $K=\diag\big(\tfrac{1}{4}(R^2)_{wk}\big) \oplus \tfrac{1}{4}(\diag(\rho_m)_{m\neq w} + \rho_w\mathbf{1}\mathbf{1}^T)$:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Each non-neighbor $k$ with $(R^2)_{wk}>0$ subtracts $\tfrac{(-\frac{1}{2}r_{wj}r_{jk})(-\frac{1}{2}r_{wj'}r_{j'k})}{\frac{1}{4}(R^2)_{wk}} = \tfrac{r_{wj}r_{wj'}r_{jk}r_{j'k}}{(R^2)_{wk}}$ from $\tfrac{1}{2}S_{\mathrm{bare}}^{(w)}$ (and if $(R^2)_{wk}=0$, then $r_{wj}r_{jk}=0$ for all $j$, so the cross column vanishes identically).
+\item Because the cross-coupling $(\Mcal_{\Gamma_2})_{e_j,k_m}=\tfrac{1}{2}r_{wj}r_{jw}$ is \emph{independent of $m$}, the coherence Schur complement requires only the quadratic form $\mathbf{1}^T(\diag(\rho_m)_{m\neq w}+\rho_w\mathbf{1}\mathbf{1}^T)^+\mathbf{1}$. When $\rho_m>0$ for all $m\in V$, the Sherman--Morrison formula gives (Lean Theorem~24)
+\[
+\mathbf{1}^T\big(\diag(\rho_m)_{m\neq w}+\rho_w\mathbf{1}\mathbf{1}^T\big)^{-1}\mathbf{1}
+\;=\; \frac{\sum_{m\neq w}\rho_m^{-1}}{1 + \rho_w\sum_{m\neq w}\rho_m^{-1}}
+\;=\; \frac{1}{\rho_w} - \frac{1}{\rho_w^2\,\Sharm(R)}.
+\]
+If $\rho_w>0$ and some $m_0\neq w$ has $\rho_{m_0}=0$, then $K_{\mathrm{coh}}$ restricted to $\operatorname{span}\{k_{m_0}\}$ equals $\tfrac{1}{4}\rho_w>0$ while the remaining modes decouple cleanly at $\rho_{m_0}\to 0^+$, yielding $\mathbf{1}^T K_{\mathrm{coh}}^+ \mathbf{1} = \tfrac{4}{\rho_w}$ (matching $\Sharm\to\infty$ in~\eqref{eq:coeffw}). Finally, if $\rho_w=0$, then $r_{wj}r_{jw}=0$ for every $j\in N^+(w)$, so the cross-coupling vanishes identically and $\theta_w(R)=0$.
+\end{itemize}
+Multiplying the resulting Schur complement by $2D_w^{-1/2}(\cdot)D_w^{-1/2}$ produces~\eqref{eq:Mw}--\eqref{eq:kcb_min}.
+\end{proof}
+
+\begin{remark}[Symmetry Recovery and Unidirectional Limit]\label{rem:sym_rec}
+When $r_{ij}=r_{ji}$, we have $\rho_i=\sum_m r_{im}^2$ and~\eqref{eq:Mw}--\eqref{eq:off1x1} reduce verbatim to the symmetric tracial BSM master equation of~\cite{ErikssonC18}. Conversely, on any purely unidirectional network (no $2$-cycles, so $\rho_i=0$ for all $i\in V$), the entire nonlocal quantum coherence penalty vanishes identically ($\theta_w\equiv 0$).
+\end{remark}
+
+\section{Exact Curvature and Negative Collapse of Thermal Heat-Bath Semigroups}\label{sec:heatbath}
+
+Consider the generalized depolarizing (thermal heat-bath) semigroup $\Lcal_\sigma(X)=\Tr(\sigma X)I - X$ on $M_N(\Cbb)$ with arbitrary full-rank invariant Gibbs state $\sigma=\diag(\pi_1,\dots,\pi_N)\in\Delta_{N-1}^\circ$ ($\pi_i>0$, $\sum_{i=1}^N \pi_i=1$). Its Davies rate matrix is $r_{ij}=\pi_j$ for all $i\neq j$, which satisfies detailed balance $\pi_i r_{ij}=\pi_i\pi_j=\pi_j r_{ji}$ and has constant spectral gap $\lambda_{\mathrm{gap}}(\Lcal_\sigma)\equiv 1$. Classically, on the commutative diagonal subalgebra $\mathcal{D}$, direct evaluation of $M_{\mathrm{bare}}^{(w)}$ gives $\kcl(\Lcal_\sigma)=\tfrac{1}{2}+\pi_{\min}>\tfrac{1}{2}$ for every $N\ge 2$ and every $\sigma\in\Delta_{N-1}^\circ$. The complete quantum curvature behaves dramatically differently.
+
+\begin{theorem}[Exact Curvature, Tracial Optimality, and Universal $-\tfrac{1}{2}$ Collapse of $\Lcal_\sigma$]\label{thm:heatbath}
+Let $N\ge 2$ and $\sigma=\diag(\pi_1,\dots,\pi_N)\in\Delta_{N-1}^\circ$ with $\pi_{\max}:=\max_i \pi_i$ and $\Sharm(\pi):=\sum_{m=1}^N \tfrac{1}{\pi_m(1-\pi_m)}$. Then:
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Exact Universal Closed Form:} For every $N\ge 2$ and every $\sigma\in\Delta_{N-1}^\circ$,
+\begin{equation}\label{eq:hb_exact}
+\kcb(\Lcal_\sigma) \;=\; \frac{1}{2} - \pi_{\max} + \frac{2}{(1-\pi_{\max})\,\Sharm(\pi)}.
+\end{equation}
+\item \textbf{Qubit Invariance ($N=2$):} For $N=2$, $\kcb(\Lcal_\sigma)\equiv +\tfrac{1}{2}$ for all $\sigma\in\Delta_1^\circ$.
+\item \textbf{Unique Global Tracial Maximum ($N\ge 3$):} For every $N\ge 3$, $\kcb(\Lcal_\sigma)$ is uniquely maximized on $\Delta_{N-1}^\circ$ at the tracial state $\sigma=I/N$:
+\begin{equation}\label{eq:hb_max}
+\kcb(\Lcal_\sigma) \;\le\; \kcb(\Lcal_{I/N}) \;=\; \frac{1}{2} - \frac{1}{N} + \frac{2}{N^2},
+\end{equation}
+with equality if and only if $\pi_1=\dots=\pi_N=1/N$.
+\item \textbf{Universal $-\tfrac{1}{2}$ Negative Infimum and Phase Threshold ($N\ge 3$):} For every $N\ge 3$:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item $\kcb(\Lcal_\sigma) > -\tfrac{1}{2}$ for all $\sigma\in\Delta_{N-1}^\circ$, and $\kcb(\Lcal_\sigma)>0$ whenever $\pi_{\max}\le \tfrac{1}{2}$.
+\item For every fixed $p\in(\tfrac{1}{2},1)$, $\inf\{\kcb(\Lcal_\sigma):\pi_{\max}=p\}=\tfrac{1}{2}-p<0$; consequently,
+\[
+\inf_{\sigma\in\Delta_{N-1}^\circ} \kcb(\Lcal_\sigma) \;=\; -\frac{1}{2} \qquad (\forall N\ge 3),
+\]
+attained along hierarchical Gibbs sequences $\pi=(1-\varepsilon,\varepsilon-\delta,\delta,\dots)$ with $0<\delta\ll\varepsilon\to 0^+$.
+\item On the symmetric $2$-level Gibbs state $\pi_0=p$, $\pi_1=\dots=\pi_{N-1}=\tfrac{1-p}{N-1}$, $\kcb(\Lcal_\sigma)$ crosses zero at a unique threshold $p_c(N)\in(\tfrac{1}{2},1)$ ($p_c(3)\approx 0.868005$, $p_c(4)\approx 0.672570$, $p_c(5)\approx 0.602979$, $p_c(10)\approx 0.522871$, with $\lim_{p\to 1^-}\kcb=\tfrac{3-(N-1)^2}{2(1+(N-1)^2)}<0$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $r_{ij}=\pi_j$ ($i\neq j$), every graph edge is present (so there are no $2$-hop non-neighbors), $d_i=1-\pi_i$, $\rho_i=\pi_i(1-\pi_i)$, and $(R^2)_{wj}=\pi_j(1-\pi_w-\pi_j)$ for $j\neq w$. Substituting into~\eqref{eq:Mbare_diag}--\eqref{eq:Mbare_off}:
+\[
+\big(M_{\mathrm{bare}}^{(w)}\big)_{jj} = \frac{3(1-\pi_j)-(1-\pi_w)}{2}+\pi_j+\frac{1-\pi_w-\pi_j}{2} = \frac{3}{2}-\pi_j, \qquad
+\big(M_{\mathrm{bare}}^{(w)}\big)_{jj'} = -\sqrt{\pi_j\pi_{j'}}.
+\]
+Hence $M_{\mathrm{bare}}^{(w)}=\tfrac{3}{2}I - v^{(w)}(v^{(w)})^T$, where $v_j^{(w)}=\sqrt{\pi_j}$ satisfies $\|v^{(w)}\|^2=1-\pi_w$. Moreover, $u_j^{(w)}=\sqrt{r_{wj}}r_{jw}=\pi_w v_j^{(w)}$ is \emph{collinear} with $v^{(w)}$, so the entire Cartan block is a scalar multiple of the identity minus a rank-$1$ matrix:
+\[
+M^{(w)}(\Lcal_\sigma) \;=\; \frac{3}{2}I - \left(1 + 2\pi_w^2\left(\frac{1}{\rho_w}-\frac{1}{\rho_w^2\Sharm(\pi)}\right)\right) v^{(w)}(v^{(w)})^T.
+\]
+Its eigenvalues are $\tfrac{3}{2}$ (on $(v^{(w)})^\perp$) and, along $v^{(w)}$ (using $\rho_w=\pi_w(1-\pi_w)$),
+\[
+f(\pi_w) \;:=\; \frac{3}{2} - (1-\pi_w) - 2\pi_w + \frac{2}{(1-\pi_w)\Sharm(\pi)} \;=\; \frac{1}{2} - \pi_w + \frac{2}{(1-\pi_w)\Sharm(\pi)}.
+\]
+Meanwhile, every $1\times 1$ off-diagonal coherence scalar~\eqref{eq:off1x1} evaluates to
+\[
+\kappa_{a,b,p}(\Lcal_\sigma) \;=\; (1-\pi_a) + \frac{\pi_p-\pi_b}{2} + \frac{1-\pi_p-\pi_b}{2} \;=\; \frac{3}{2}-\pi_a-\pi_b \;\ge\; \frac{1}{2}.
+\]
+
+\emph{Minimizing vertex $w$ (Lean Theorem~1):} For any two distinct indices $a\neq b$ with $x:=\pi_a>y:=\pi_b$ ($x+y\le 1$),
+\[
+f(x) - f(y) \;=\; (x-y)\!\left(\frac{2}{(1-x)(1-y)\Sharm(\pi)} - 1\right).
+\]
+Since $\Sharm(\pi)\ge \tfrac{1}{x(1-x)}+\tfrac{1}{y(1-y)}$, we obtain
+\[
+(1-x)(1-y)\Sharm(\pi) \;\ge\; \frac{1-y}{x} + \frac{1-x}{y} \;=\; 2 + \frac{(x+y)(1-x-y)}{xy} \;\ge\; 2,
+\]
+with strict inequality for all $N\ge 3$ (as $x+y<1$ and $\Sharm$ has at least one additional positive term). Thus $f(\pi_a)<f(\pi_b)$ whenever $\pi_a>\pi_b$, so $\min_w f(\pi_w)=f(\pi_{\max})$.
+
+\emph{Cartan dominance over $1\times 1$ coherence (Lean Theorems~2--3):} For $N=2$, $\pi_1(1-\pi_1)=\pi_2(1-\pi_2)$ implies $\Sharm(\pi)=\tfrac{2}{\pi_1(1-\pi_1)}$, so $f(\pi_{\max})=\tfrac{1}{2}-\pi_{\max}+\pi_{\max}\equiv\tfrac{1}{2}=\min\kappa_{a,b,p}$. For $N\ge 3$, $\pi_{\max}\ge 1/N$ and the Cauchy--Schwarz inequality yield
+\begin{align*}
+\pi_{\max}(1-\pi_{\max})\Sharm(\pi) &\;=\; 1 + \pi_{\max}(1-\pi_{\max})\sum_{m\neq w_{\max}}\frac{1}{\pi_m(1-\pi_m)} \\
+&\;>\; 1 + \pi_{\max}(N-1)^2 \;\ge\; 1 + \frac{(N-1)^2}{N} \;>\; 2,
+\end{align*}
+whence $\tfrac{2}{(1-\pi_{\max})\Sharm(\pi)}<\pi_{\max}$ and $f(\pi_{\max})<\tfrac{1}{2}\le \kappa_{a,b,p}$. This proves~\eqref{eq:hb_exact} and~(2).
+
+\emph{Global tracial maximum (Lean Theorems~4--5):} Fix $p=\pi_{\max}\in[\tfrac{1}{N},1)$ and $N\ge 3$. Because $t\mapsto \tfrac{1}{t(1-t)}$ is strictly convex on $(0,1)$, Jensen's inequality on the $N-1$ remaining coordinates (which sum to $1-p$) yields $\Sharm(\pi)\ge S_{\mathrm{sym}}(p,N):=\tfrac{1}{p(1-p)}+\tfrac{(N-1)^2}{(1-p)(N-2+p)}$, with equality iff $\pi_m=\tfrac{1-p}{N-1}$ for all $m\neq w_{\max}$. Hence $\kcb(\Lcal_\sigma)\le \kappa_{\mathrm{sym}}(p,N)$. Writing $N=m+3$ ($m\ge 0$) and $p=\tfrac{1+t(N-1)}{N}$ ($t\in[0,1)$), direct algebraic factorization (Lean Theorems~4--5) gives
+\begin{align*}
+\kappa_{\mathrm{unif}}(N) - \kappa_{\mathrm{sym}}(p,N)
+&\;=\; \frac{(N-2)(Np-1)(N^3 p - N^2 p + Np + N - 2)}{N^2(N^3 p - 3N^2 p + 3Np + N - 2)} \\
+&\;=\; \frac{t(m+1)(m+2)^2((m^2+5m+7)t + m + 4)}{N^2\big((m+2)^2(m+3) + t(m+1)(m+2)(m^2+3m+3)\big)},
+\end{align*}
+which is strictly positive for all $t\in(0,1)$ and $m\ge 0$, proving~\eqref{eq:hb_max}.
+
+\emph{Universal $-\tfrac{1}{2}$ infimum and $2$-level threshold (Lean Theorems~6--8):} Since $\pi_{\max}<1$ and $\Sharm(\pi)>0$,~\eqref{eq:hb_exact} gives $\kcb(\Lcal_\sigma)>\tfrac{1}{2}-1=-\tfrac{1}{2}$ always, and $\kcb(\Lcal_\sigma)>0$ whenever $\pi_{\max}\le \tfrac{1}{2}$. For any $N\ge 3$ and any fixed $p\in(\tfrac{1}{2},1)$, letting $\pi_N=\delta\to 0^+$ drives $\Sharm(\pi)\ge\tfrac{1}{\delta}\to\infty$, so $\kcb(\Lcal_\sigma)\to\tfrac{1}{2}-p<0$; letting $p\to 1^-$ gives $\inf_\sigma\kcb(\Lcal_\sigma)=-\tfrac{1}{2}$. On the symmetric $2$-level Gibbs state, the numerator polynomial $P_{\mathrm{HB}}(N,p)$ satisfies $P_{\mathrm{HB}}(N,\tfrac{1}{2})=8N-12>0$ and $P_{\mathrm{HB}}(N,1)=-(N^3-3N^2+2)<0$ for all $N\ge 3$ (Lean Theorem~7), with certified roots $p_c(3)\in(\tfrac{868}{1000},\tfrac{8681}{10000})$, $p_c(4)\in(\tfrac{6725}{10000},\tfrac{6726}{10000})$, $p_c(5)\in(\tfrac{6029}{10000},\tfrac{603}{1000})$ (Lean Theorem~8).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_heatbath_collapse_and_nqubit_nontensorization.pdf}
+\caption{\textbf{(a)} Complete curvature $\kcb(\Lcal_\sigma)$ of the thermal heat-bath semigroup on $2$-level Gibbs states vs.\ ground-state population $p=\pi_{\max}$: constant $+\tfrac{1}{2}$ for a qubit ($N=2$), unique global maximum at $\sigma=I/N$ and negative collapse for all $N\ge 3$, approaching the universal hierarchical infimum $-\tfrac{1}{2}$. \textbf{(b)} Sign-flipping non-tensorization of $n$ completely independent thermal qubits $\Lcal_{a,b}^{\otimes n}$ alongside the interacting $2$-spin Ising model $Q_2(\beta)$: single qubit ($n=1$) stays strictly positive, whereas $n=2$ plunges negative at $b/a=5$ via pure $1\times 1$ coherence and $n\ge 3$ crosses zero at $(b/a)_c(n)=\tfrac{2^{n-1}}{2^{n-1}-1}$ before a coherence kink at $n\cdot 2^{n-1}$.}\label{fig:fig1}
+\end{figure}
+
+\section{Sign-Flipping Non-Tensorization of Thermal Qubits and Ising $Q_2$ Criticality}\label{sec:nqubit}
+
+Classically, the Bakry--\'Emery curvature tensorizes identically: for independent Markov generators, $\kcl(\Lcal_1\oplus\Lcal_2)=\min(\kcl(\Lcal_1),\kcl(\Lcal_2))$. In the infinite-temperature quantum regime ($a=b=\tfrac{1}{2}$), tensoring $n$ qubits on the hypercube $Q_n$ causes exponential decay $\kcb(Q_n)=2^{-n}$, while preserving strict positivity~\cite{ErikssonC18}. At finite temperature ($b>a>0$), complete Bakry--\'Emery curvature suffers a qualitatively stronger breakdown: tensoring \emph{positive-curvature non-interacting thermal qubits} flips the sign of curvature strictly negative.
+
+\begin{theorem}[Sign-Flipping Non-Tensorization of $\Lcal_{a,b}^{\otimes n}$ and Universal Ising $Q_2$ Criticality]\label{thm:nqubit}
+Let $b\ge a>0$ be the downward and upward single-qubit transition rates (Boltzmann ratio $b/a=e^{\beta\Delta}\ge 1$).
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Single Thermal Qubit ($n=1$):} $\kcb(\Lcal_{a,b})=\tfrac{a+b}{2}>0$ for all $a,b>0$, strictly smaller than the classical curvature $\kcl(\Lcal_{a,b})=\tfrac{3a+b}{2}$.
+\item \textbf{$n$ Independent Non-Interacting Thermal Qubits ($\Lcal_{a,b}^{\otimes n}$ on $Q_n$, all $n\ge 2$):} For every $n\ge 2$ and every $b\ge a>0$,
+\begin{equation}\label{eq:nqubit}
+\kcb(\Lcal_{a,b}^{\otimes n}) \;=\; \min\!\left(\underbrace{\frac{a}{2} - \left(\frac{1}{2}-\frac{1}{2^{n-1}}\right)b}_{\text{ground-state Cartan block } M^{(\mathbf{0})}},\;\; \underbrace{\left(n+\frac{1}{2}\right)a - \frac{1}{2}b}_{\text{pure } 1\times 1 \text{ coherence } \kappa_{\mathbf{0},\,\mathbf{1}\oplus e_1,\,\mathbf{1}}}\right).
+\end{equation}
+In particular:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item For $n=2$, $\lambda_{\min}(M^{(\mathbf{0})})=\tfrac{a}{2}>0$ at all temperatures, yet the pure $1\times 1$ coherence sector drives $\kcb(\Lcal_{a,b}^{\otimes 2})=\tfrac{5a-b}{2}<0$ for all $b/a>5$ ($\beta\Delta>\ln 5$).
+\item For every $n\ge 3$, the ground-state Cartan block turns strictly negative at the exponentially shrinking critical ratio $(b/a)_c(n)=\tfrac{2^{n-1}}{2^{n-1}-1}$ ($\beta_c(n)\Delta=\ln\big(1+\tfrac{1}{2^{n-1}-1}\big)$), and the $1\times 1$ coherence sector overtakes the Cartan block at the exact crossover ratio $(b/a)_\times(n)=n\cdot 2^{n-1}$. Consequently, at \emph{any} fixed finite temperature $\beta>0$, $\kcb(\Lcal_{a,b}^{\otimes n})<0$ for all $n>1+\log_2\big(1+(e^{\beta\Delta}-1)^{-1}\big)$.
+\end{itemize}
+\item \textbf{Universal Criticality of Interacting $2$-Spin Ising $Q_2(\beta)$:} Consider the ferromagnetic $2$-spin Ising Hamiltonian $H(s_1,s_2)=-s_1s_2$ on $Q_2$ with any detailed-balance single-spin-flip dynamics ($r_\uparrow=a(\beta)>0$, $r_\downarrow=b(\beta)=e^{2\beta}a(\beta)$: Glauber, SQRT/Barker, or Metropolis). Then
+\begin{equation}\label{eq:ising_q2}
+\kcb(\Lcal_{Q_2,\beta}) \;=\; a(\beta)\,\min\!\left(1 - \frac{e^{2\beta}}{2},\;\; 3 - e^{2\beta}\right),
+\end{equation}
+yielding the dynamics-independent critical inverse temperature $\beta_c(Q_2)=\tfrac{1}{2}\ln 2$ and exact Cartan--coherence crossover $\beta_\times(Q_2)=\ln 2=2\beta_c(Q_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (1).} For $N=2$ ($r_{01}=a$, $r_{10}=b$), $d_0=a$, $d_1=b$, $\rho_0=\rho_1=ab$, $\Sharm=\tfrac{2}{ab}$, and $\theta_w=\tfrac{1}{2ab}$. The $1\times 1$ Cartan block at $w=0$ evaluates to $M^{(0)}=\tfrac{3b-a}{2}+a-2(\tfrac{1}{2ab})ab^2=\tfrac{a+b}{2}$, identical to $M^{(1)}$ and to the two active $1\times 1$ coherence scalars $\kappa_{0,1,0}=\kappa_{1,0,1}=\tfrac{a+b}{2}$.
+
+\emph{Part (2).} On $Q_n=\{0,1\}^n$ with independent single-bit flips ($0\to 1$ at rate $a$, $1\to 0$ at rate $b$), $Q_n$ is triangle-free ($(R^2)_{wj}=0$ for all edges), every vertex $x$ has identical reciprocity $\rho_x=nab$, so $\Sharm=\tfrac{2^n}{nab}$ and $\theta_w=\tfrac{c}{nab}$ where $c:=1-2^{-n}$.
+
+First evaluate the $1\times 1$ coherence minimum~\eqref{eq:off1x1}: since $(R^2)_{pb}=0$, $\kappa_{x,y,p}=d_x+\tfrac{1}{2}(d_y-d_p)$. Across $x\in Q_n$, $\min_x d_x=d_{\mathbf{0}}=na$; across edges $p\to y$, $d_y-d_p\in\{a-b,b-a\}$, minimized at $a-b$ on any downward flip $1\to 0$. Since $n\ge 2$, taking $x=\mathbf{0}$, $p=\mathbf{1}$, $y=\mathbf{1}\oplus e_1$ satisfies $x\neq y$ and $p\neq y$, giving exact minimum $(n+\tfrac{1}{2})a-\tfrac{1}{2}b$.
+
+Next consider any vertex $w\in Q_n$ of Hamming weight $k\in\{0,\dots,n\}$, with $k$ downward neighbors $D$ (rate $b$, reverse $a$, out-degree $(m+1)a+(k-1)b$) and $m:=n-k$ upward neighbors $U$ (rate $a$, reverse $b$, out-degree $(m-1)a+(k+1)b$). The distance-$2$ non-neighbors partition into three types:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item $\binom{k}{2}$ $DD$-vertices: $(R^2)_{w,dd}=2b^2$, subtracting $b((k-2)I_D+J_{DD})$ on $D\times D$;
+\item $\binom{m}{2}$ $UU$-vertices: $(R^2)_{w,uu}=2a^2$, subtracting $a((m-2)I_U+J_{UU})$ on $U\times U$;
+\item $km$ $DU$-vertices: $(R^2)_{w,du}=2ab$, with $v=\sqrt{b}a\,e_i+\sqrt{a}b\,e_r$, subtracting $ma I_D$ on $D\times D$, $kb I_U$ on $U\times U$, and $\sqrt{ab}\,J_{DU}$ on $D\times U$.
+\end{itemize}
+Comparing with $M_{\mathrm{bare}}^{(w)}$, \emph{all} off-diagonal blocks and all $k,m$-dependent diagonal shifts cancel identically:
+\begin{equation}\label{eq:cancel_qn}
+M_{\mathrm{bare}}^{(w)} - M_{2\text{-hop}}^{(w)} \;=\; \diag\!\left(\frac{3a+b}{2} I_D,\;\; \frac{a+3b}{2} I_U\right),
+\end{equation}
+recovering exact classical tensorization! Subtracting the rank-$1$ nonlocal quantum coherence penalty $-\tfrac{2c}{nab} u^{(w)}(u^{(w)})^T$ (where $u_D=\sqrt{b}a$, $u_U=\sqrt{a}b$), the $S_k\times S_m$ symmetry leaves eigenvalues $\tfrac{3a+b}{2}$ (on $\mathbf{1}_D^\perp$), $\tfrac{a+3b}{2}$ (on $\mathbf{1}_U^\perp$), and:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item At $k=0$ ($w=\mathbf{0}$): $\lambda_0:=\tfrac{a+3b}{2}-2cb = \tfrac{a}{2}-(\tfrac{1}{2}-2^{1-n})b$.
+\item At $k=n$ ($w=\mathbf{1}$): $\tfrac{3a+b}{2}-2ca = \tfrac{b}{2}-(\tfrac{1}{2}-2^{1-n})a \ge \lambda_0$ (Lean Theorem~10).
+\item At every intermediate weight $1\le k\le n-1$: on $\operatorname{span}(\mathbf{1}_D/\sqrt{k},\,\mathbf{1}_U/\sqrt{m})$, the $2\times 2$ quotient block $Q^{(k)}$ satisfies
+\[
+Q^{(k)} - \lambda_0 I \;=\; \begin{pmatrix}
+a\big(1-\tfrac{2ck}{n}\big)+b(2c-1) & -\tfrac{2c}{n}\sqrt{abkm} \\[4pt]
+-\tfrac{2c}{n}\sqrt{abkm} & \tfrac{2bck}{n}
+\end{pmatrix}.
+\]
+Its diagonal entries are strictly positive (writing $a(1-\tfrac{2ck}{n})+b(2c-1)=(b-a)(2c-1)+\tfrac{2acm}{n}>0$ since $2c-1=1-2^{1-n}\ge\tfrac{1}{2}$ for $n\ge 2$), and its determinant simplifies miraculously to (Lean Theorem~9)
+\begin{equation}\label{eq:det_Qk}
+\det\!\big(Q^{(k)}-\lambda_0 I\big) \;=\; \frac{2bck}{n}\,(b-a)\,(2c-1) \;\ge\; 0 \qquad (\forall n\ge 2,\ 1\le k\le n-1,\ b\ge a>0).
+\end{equation}
+\end{itemize}
+Thus $Q^{(k)}\succeq\lambda_0 I$ for every $k$, proving~\eqref{eq:nqubit}. Comparing the two branches yields the exact crossover $(b/a)_\times(n)=n\cdot 2^{n-1}$ (Lean Theorem~11).
+
+\emph{Part (3).} On $Q_2$ with ground states $\{00,11\}$ ($d=2a$, all edges rate $a$) and excited states $\{01,10\}$ ($d=2b$, all edges rate $b$), every vertex has reciprocity $\rho_x=2ab$ and $\theta_w=\tfrac{3}{8ab}$. Direct evaluation of~\eqref{eq:Mw} gives $2\times 2$ symmetric Cartan blocks with exact eigenvalues $\{\tfrac{2a-b}{2},\,3b-a\}$ at $\{00,11\}$ and $\{\tfrac{2b-a}{2},\,3a-b\}$ at $\{01,10\}$, while the $1\times 1$ coherence scalars take values $\{3a-b,\,3b-a,\,a+b\}$. Taking the minimum for $b=e^{2\beta}a\ge a$ proves~\eqref{eq:ising_q2} (Lean Theorem~12).
+\end{proof}
+
+\section{Non-Reversible Chiral Cycles: Linear/Quadratic Collapse and All-$n\ge 5$ Flatness}\label{sec:chiral}
+
+We next break detailed balance~\eqref{eq:db} completely on the driven chiral cycle $\vec{C}_n(p,q)$ ($n\ge 3$, $r_{i,i+1}=p\in[0,1]$, $r_{i,i-1}=q:=1-p$).
+
+\begin{theorem}[Chiral Curvature Collapse and All-$n\ge 5$ Flatness]\label{thm:chiral}
+Let $p\in(0,1)$, $q=1-p$, and $s:=pq\in(0,\tfrac{1}{4}]$ (with unidirectional limit $p\in\{0,1\}$, $s=0$). For the driven chiral cycle $\vec{C}_n(p,q)$:
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Triangle $\vec{C}_3(p,q)$:} The $2\times 2$ Cartan block $M^{(0)}$ has exact invariants
+\[
+\Tr M^{(0)}(\vec{C}_3) = \frac{3+5s}{6s}, \qquad \det M^{(0)}(\vec{C}_3) = \frac{3(2-s)}{4},
+\]
+with $\kcb(\vec{C}_3(p,q))=\lambda_{\min}(M^{(0)})$ strictly increasing in $s=pq$ from $0$ (at $p\in\{0,1\}$) to its reversible maximum $\tfrac{7}{12}$ (at $p=\tfrac{1}{2}$), exhibiting linear chiral collapse $\kcb(\vec{C}_3(p,q))\sim 3pq$ as $p\to 1^-$.
+\item \textbf{Square $\vec{C}_4(p,q)$:} The $2\times 2$ Cartan block $M^{(0)}$ has exact invariants
+\[
+\Tr M^{(0)}(\vec{C}_4) = \frac{1+6s}{4(1-2s)}, \qquad \det M^{(0)}(\vec{C}_4) = \frac{2s^2}{1-2s},
+\]
+with $\kcb(\vec{C}_4(p,q))$ strictly increasing in $s=pq$ from $0$ to its reversible maximum $\tfrac{1}{4}$ (at $p=\tfrac{1}{2}$), exhibiting quadratic chiral collapse $\kcb(\vec{C}_4(p,q))\sim 8p^2q^2$ as $p\to 1^-$.
+\item \textbf{Universal All-$n\ge 5$ Flatness:} For \emph{every} $n\ge 5$ and \emph{every} $p\in[0,1]$, the Cartan block admits the exact rank-$1$ factorization
+\begin{equation}\label{eq:cn_rank1}
+M^{(0)}\!\big(\vec{C}_n(p,q)\big) \;=\; \frac{1}{n}\begin{pmatrix} q & \sqrt{pq} \\ \sqrt{pq} & p \end{pmatrix} \;=\; \frac{1}{n}\begin{pmatrix}\sqrt{q}\\\sqrt{p}\end{pmatrix}\begin{pmatrix}\sqrt{q}&\sqrt{p}\end{pmatrix} \qquad (p\in(0,1)),
+\end{equation}
+with $\spec(M^{(0)})=\{0,\tfrac{1}{n}\}$ (and $M^{(0)}=[0]$ when $p\in\{0,1\}$), while all $1\times 1$ coherence scalars equal $1$. Consequently, $\kcb(\vec{C}_n(p,1-p))\equiv 0$ identically for all $n\ge 5$ and all $p\in[0,1]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By rotational invariance all $n$ Cartan blocks $M^{(w)}$ are identical, with $d_i\equiv 1$, $\rho_i\equiv 2s$, and $\theta_0=\tfrac{n-1}{2ns}$ for $p\in(0,1)$. For $n\ge 5$, $\vec{C}_n$ has no triangles and two distinct $2$-hop non-neighbors ($k=2$ hit solely by $j=1$ with $(R^2)_{0,2}=p^2$, subtracting $2p E_{11}$; $k=n-2$ hit solely by $j=n-1$ with $(R^2)_{0,n-2}=q^2$, subtracting $2q E_{22}$). Hence
+\[
+M_{\mathrm{bare}}^{(0)} - M_{2\text{-hop}}^{(0)} \;=\; \begin{pmatrix} 1+p-2p & \sqrt{pq} \\ \sqrt{pq} & 1+q-2q \end{pmatrix} \;=\; \begin{pmatrix} q & \sqrt{pq} \\ \sqrt{pq} & p \end{pmatrix} \;=\; w w^T, \qquad w:=\begin{pmatrix}\sqrt{q}\\\sqrt{p}\end{pmatrix}.
+\]
+Meanwhile the nonlocal vector $u^{(0)}=(\sqrt{p}\,q,\sqrt{q}\,p)^T=\sqrt{pq}\,w$ is \emph{exact parallel} to $w$, so subtracting $2\theta_0 u^{(0)}(u^{(0)})^T = 2\cdot\tfrac{n-1}{2npq}\cdot pq\, ww^T = \tfrac{n-1}{n}ww^T$ leaves precisely~\eqref{eq:cn_rank1} (Lean Theorem~15). When $p=1$ ($\rho_i=0$), $N^+(0)=\{1\}$ has size $1$, $M_{\mathrm{bare}}^{(0)}=[2]$, $k=2$ subtracts $2$, and $\theta_0=0$, giving $M^{(0)}=[0]$ for all $n\ge 3$.
+
+For $n=3$ (no non-neighbors, $(R^2)_{01}=q^2$, $(R^2)_{02}=p^2$) and $n=4$ (single common non-neighbor $k=2$ with $(R^2)_{02}=p^2+q^2=1-2s$), direct substitution into~\eqref{eq:Mw} yields the stated exact traces and determinants, while every $1\times 1$ coherence scalar is $\ge 1>\tfrac{7}{12}$. Evaluating the characteristic polynomial at the reversible maxima $\tfrac{7}{12}$ and $\tfrac{1}{4}$ gives strictly negative values for all $s<\tfrac{1}{4}$ (Lean Theorems~13--14), proving strict chiral decay.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_chiral_cycles_and_wf4_thermal_phase_diagram.pdf}
+\caption{\textbf{(a)} Exact chiral curvature $\kcb(\vec{C}_n(p,1-p))$ vs.\ forward drift $p$: reversible peaks at $p=\tfrac{1}{2}$ ($\tfrac{7}{12}$ on $\vec{C}_3$, $\tfrac{1}{4}$ on $\vec{C}_4$) collapse linearly ($\sim 3pq$) and quadratically ($\sim 8p^2q^2$) to $0$ at the unidirectional limit $p\in\{0,1\}$, while all $n\ge 5$ cycles remain identically flat ($\kcb\equiv 0$). \textbf{(b)} Exact thermal phase diagram of the self-dual $48$-root $W(F_4)$ RG bridge $G_{\mathrm{RG}}(F_4;g,z)$ in the $(g,z)$ plane: exact $z\leftrightarrow 1/z$ self-dual positive dome bounded by $\det Q_{\mathrm{vec}}=0$, converging to the asymptotic rational corridor $z\in(\tfrac{9}{13},\tfrac{13}{9})$ as $g\to\infty$, with unconditional all-temperature Glauber positivity for $g<g_{\mathrm{Glauber}}^*\approx 0.590$.}\label{fig:fig2}
+\end{figure}
+
+\section{Thermal Symmetry Breaking on the Self-Dual $W(F_4)$ RG Bridge vs.\ Full $F_4(z)$ Enhancement}\label{sec:wf4}
+
+In~\cite{ErikssonC23}, deleting the $72$ symmetry-breaking $90^\circ$ short-short edges of the $48$-root $F_4$ system produced the self-dual $W(F_4)$ renormalization-group shell-coupling bridge $G_{\mathrm{RG}}(F_4;g)$: two isomorphic $24$-root $D_4$ shells (long roots $L$ and short roots $S$, intra-shell weight $\tfrac{1}{2}$) coupled by $6$ inter-shell edges per root of weight $g>0$, achieving a $+126\%$ efficiency boost over unweighted $F_4$ and $+73\%$ over pure $D_4$ at the dipole peak $g=\tfrac{27}{10}$. We now turn on a finite shell energy splitting $\Delta=E_L-E_S$ with Boltzmann ratio $z:=\pi_L/\pi_S=e^{-\beta\Delta}\in(0,\infty)$, yielding asymmetric inter-shell transition rates $r_{LS}=\alpha>0$ and $r_{SL}=\beta>0$ satisfying detailed balance $z\alpha=\beta$ (SQRT rates: $\alpha=g/\sqrt{z}$, $\beta=g\sqrt{z}$; Glauber rates: $\alpha=\tfrac{2g}{1+z}$, $\beta=\tfrac{2gz}{1+z}$).
+
+\begin{theorem}[Complete $14$D $W(B_3)$ Decomposition and Thermal Symmetry Breaking of $G_{\mathrm{RG}}(F_4;\alpha,\beta)$]\label{thm:wf4}
+Let $G_{\mathrm{RG}}(F_4;\alpha,\beta)$ have intra-shell rate $\tfrac{1}{2}$ on $A_{LL}+A_{SS60}$ and inter-shell rates $\alpha$ on $A_{LS}$, $\beta$ on $A_{SL}$ ($\alpha,\beta>0$).
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Exact Thermal Self-Duality:} Swapping the long and short shells exchanges $(\alpha,\beta)\leftrightarrow(\beta,\alpha)$, so $M^{(w_S)}(\alpha,\beta)\cong M^{(w_L)}(\beta,\alpha)$ and $\kcb(G_{\mathrm{RG}}(F_4;g,z))=\kcb(G_{\mathrm{RG}}(F_4;g,1/z))$ under both SQRT and Glauber dynamics.
+\item \textbf{Complete $14$D $W(B_3)$ Diagonalization:} The $14\times 14$ long-root block $M^{(w_L)}(\alpha,\beta)$ at $w_L=(2,2,0,0)$ splits orthogonally under $W(B_3)$ into five irreducible sectors accounting for all $14=2+6+2+3+1$ eigenvalues:
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item \emph{$1$D $L$-irrep} $(x_0-x_1)(x_2^2-x_3^2)$ (mult.\ $1$): $\lambda_{L_1}=\tfrac{3}{4}(4\alpha\beta+8\alpha+9)>0$;
+\item \emph{$3$D $L$-irrep} $\{(x_0-x_1)x_2,(x_0-x_1)x_3,x_2^2-x_3^2\}$ (mult.\ $3$): $\lambda_{L_3}=\tfrac{1}{4}(12\alpha\beta+20\alpha+19)>0$;
+\item \emph{$2$D $S$-irrep} $\{2\mathbf{1}_{x_2=0}-1,\,x_2x_3\}$ (mult.\ $2$): $\lambda_{S_2}=\tfrac{14\alpha\beta^2-6\alpha^2\beta+15\alpha\beta+18\beta-6\alpha+15}{2(\alpha\beta+1)}$;
+\item \emph{$1$D trivial $2\times 2$ block $Q_{\mathrm{triv}}(\alpha,\beta)$} (mult.\ $1$), spanned by $(\mathbf{1}_L/\sqrt{8},\mathbf{1}_S/\sqrt{6})$, recovering $Q_{\mathrm{RG}}(g)$ of~\cite{ErikssonC23} at $\alpha=\beta=g$;
+\item \emph{$3$D vector $2\times 2$ block $Q_{\mathrm{vec}}(\alpha,\beta)$} (mult.\ $3$), spanned by the three coordinate pairs $(x_0-x_1, x_2, x_3)$ on $(L,S)$, with exact trace $\Tr Q_{\mathrm{vec}}=\tfrac{12\alpha^2\beta^2+4\alpha^2\beta+28\alpha\beta^2+43\alpha\beta+4\alpha+36\beta+27}{4(\alpha\beta+1)}>0$ and exact determinant
+\begin{equation}\label{eq:detQvec}
+\det Q_{\mathrm{vec}}(\alpha,\beta) \;=\; \frac{P_{\mathrm{vec}}(\alpha,\beta)}{4(\alpha\beta+1)},
+\end{equation}
+where
+\begin{align}
+P_{\mathrm{vec}}(\alpha,\beta) &\;=\; -36\alpha^3\beta^2 - 48\alpha^3\beta + 52\alpha^2\beta^3 + 108\alpha^2\beta^2 - 21\alpha^2\beta - 48\alpha^2 \notag\\
+&\qquad + 121\alpha\beta^2 + 163\alpha\beta + 27\alpha + 63\beta + 35. \label{eq:Pvec}
+\end{align}
+\end{itemize}
+Meanwhile, the minimum $1\times 1$ off-diagonal coherence scalar for $\alpha\ge\beta$ is $\kappa_{\mathrm{off}}(\alpha,\beta)=6+9\beta-3\alpha$.
+\item \textbf{Thermal Symmetry-Breaking Phase Boundary:} At infinite temperature ($\alpha=\beta=g>0$), $P_{\mathrm{vec}}(g,g)=16g^5+60g^4+100g^3+115g^2+90g+35>0$ for all $g>0$ (and $\kcb$ is governed by the $1$D trivial block $Q_{\mathrm{triv}}$). As $z$ departs from $1$, the $3$-dimensional vector irrep $Q_{\mathrm{vec}}$ breaks symmetry and crosses zero along the exact algebraic curve $P_{\mathrm{vec}}(\alpha,\beta)=0$:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Under \emph{SQRT rates} ($\alpha=g/\sqrt{z},\beta=g\sqrt{z}$), positivity holds on the self-dual window $z\in(z_c(g),1/z_c(g))$ with exact asymptotic rational limit $\lim_{g\to\infty} z_c(g)=\tfrac{9}{13}$ ($1/z_c(\infty)=\tfrac{13}{9}$). At the dipole peak $g=\tfrac{27}{10}$, $z_c(\tfrac{27}{10})\in(\tfrac{4761}{10000},\tfrac{49}{100})$ ($z_c\approx 0.483239$), certified by exact $14\times 14$ $LDL^T$ inertia transition $(14,0,0)\to(11,3,0)$.
+\item Under \emph{Glauber rates} ($\alpha=\tfrac{2g}{1+z},\beta=\tfrac{2gz}{1+z}$), as $z\to 0^+$ we have $P_{\mathrm{vec}}(2g,0)=-192g^2+54g+35$, giving an exact weak-coupling window
+\[
+0 \;<\; g \;<\; g_{\mathrm{Glauber}}^* \;:=\; \frac{27+\sqrt{7449}}{192} \;\approx\; 0.590142
+\]
+on which $G_{\mathrm{RG}}(F_4;g,z)$ remains strictly positively curved at \emph{all} finite temperatures $z\in(0,\infty)$ (whereas for $g=\tfrac{27}{10}>g_{\mathrm{Glauber}}^*$, symmetry breaking occurs in $z_c\in(\tfrac{47}{100},\tfrac{12}{25})$, $z_c\approx 0.470362$).
+\end{itemize}
+\item \textbf{Contrast with Full $48$-Root $F_4(z)$ Thermal Enhancement:} Retaining the $72$ $90^\circ$ short-short edges breaks $L\leftrightarrow S$ duality and \emph{enhances} curvature upon cooling into the short-root shell: under Glauber inter-shell coupling ($\alpha=\tfrac{1}{1+z}$, $\beta=\tfrac{z}{1+z}$), $\kcb(F_4;z=1)<\tfrac{6}{5}$ ($\approx 1.18327$) whereas $\kcb(F_4;z=\tfrac{1}{5})>\tfrac{19}{10}$ ($\approx 1.94809$), certified unconditionally by exact rational $14\times 14$ and $20\times 20$ $LDL^T$ inertia.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every vertex of $G_{\mathrm{RG}}(F_4;\alpha,\beta)$ has identical reciprocity $\rho_i=8(\tfrac{1}{2})^2+6\alpha\beta=2+6\alpha\beta$, hence $\theta_w=\tfrac{47}{48(2+6\alpha\beta)}$. Because $\operatorname{Aut}(F_4)=W(F_4)\rtimes\Zbb/2\Zbb$ swaps long and short roots while preserving $A_{LL}+A_{SS60}$ and transposing $A_{LS}\leftrightarrow A_{SL}$, Part~(1) is immediate. Fixing $w_L=(2,2,0,0)$, its $14$ neighbors split into $8$ long roots $\{(2,0,\pm 2,0),(2,0,0,\pm 2),(0,2,\pm 2,0),(0,2,0,\pm 2)\}$ and $6$ short roots $\{(2,0,0,0),(0,2,0,0),(1,1,\pm 1,\pm 1)\}$. Applying~\eqref{eq:Mw} symbolically and projecting onto the five $W(B_3)$-irreps yields all $14$ closed-form eigenpairs (verified identically by rational matrix-vector multiplication $S^{(0)}u=\lambda D_0 u$ in Suite~5). The $2\times 2$ block $Q_{\mathrm{vec}}$ has entries
+\[
+(Q_{\mathrm{vec}})_{11}=\frac{12\alpha^2\beta^2+16\alpha^2\beta+23\alpha\beta+16\alpha+7}{4(\alpha\beta+1)},\quad
+(Q_{\mathrm{vec}})_{12}=-\frac{\sqrt{2\alpha}(2\alpha\beta^2+2\alpha\beta+3\beta+2)}{\alpha\beta+1},
+\]
+and $(Q_{\mathrm{vec}})_{22}=\tfrac{7\alpha\beta^2-3\alpha^2\beta+5\alpha\beta+9\beta-3\alpha+5}{\alpha\beta+1}$; Lean Theorem~17 proves the exact cleared determinant identity~\eqref{eq:detQvec}--\eqref{eq:Pvec}, Lean Theorems~16 and~21--22 establish infinite-temperature positivity and scalar positivity, Lean Theorem~18 isolates the $O(g^5)$ coefficient $4g^5(13u^2-9)/u$ giving $z_c(\infty)=\tfrac{9}{13}$, and Lean Theorems~19--20 certify the dipole-peak and Glauber weak-coupling brackets. Finally, Suite~5 certifies the exact $14\times 14$ inertia flips $(14,0,0)\to(11,3,0)$ at $g=\tfrac{27}{10}$, all-temperature $(14,0,0)$ positivity at Glauber $g=\tfrac{1}{2}$, and the full $F_4(z)$ thermal enhancement $\kcb(F_4;\tfrac{1}{5})>\tfrac{19}{10}>\tfrac{6}{5}>\kcb(F_4;1)$.
+\end{proof}
+
+\section{Dual Machine Verification Architecture and Scope}\label{sec:verify}
+
+Every algebraic identity, matrix Sylvester positivity proof, rational inertia certificate, and full $N^3\times N^3$ Choi equivalence in this paper is independently certified by two complementary zero-float verification layers archived in the public MIT repository (\url{https://github.com/lluiseriksson/non-tracial-asymmetric-quantum-bsm-ricci}):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Layer 1 — Standalone Lean~4.36.0} (\text{\small\texttt{lean/NonTracialAsymmetricQuantumBsm.lean}}): $24$ standalone \texttt{Init}-only theorems compiled under \texttt{lean -DwarningAsError=true} with zero Mathlib dependencies, zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}, and zero custom axioms (\texttt{\#print axioms} audited).
+\item \textbf{Layer 2 — Zero-Float Exact $\Qbb$ Suite} (\text{\small\texttt{verify/verify\_zero\_float.py}}): Pure Python standard library (\texttt{fractions.Fraction}, \texttt{ast}, \texttt{hashlib}, \texttt{json}), audited \texttt{ZERO\_FLOAT\_AST\_CLEAN}, certifying $6/6$ suites with canonical digest
+\[
+\text{\footnotesize\texttt{master\_sha256: 9738f482afbfbf4351e7696bc7bbbd0587450027bd37ea1eb591349953115e56}}.
+\]
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Explicit theorem-to-artifact verification scope mapping (Lean~4.36.0 Layer~1 and Zero-Float $\Qbb$ Layer~2).}\label{tab:verify}
+\vspace{4pt}
+\begin{tabular}{@{}p{3.4cm}p{5.0cm}p{6.0cm}@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4.36.0 Layer~1 (\texttt{Init}-only)} & \textbf{Zero-Float Exact $\Qbb$ Layer~2} \\
+\midrule
+Thm~\ref{thm:absm} (Asymmetric BSM) & \texttt{thm23} ($1\times 1$ coherence sign), \texttt{thm24} (Sherman--Morrison reciprocity) & \textbf{Suite~1:} Direct $N^3\times N^3$ rational Choi vs.\ ABSM across $7$ asymmetric/chiral/unidirectional/thermal graphs \\
+Thm~\ref{thm:heatbath} (Heat-Bath $\Lcal_\sigma$) & \texttt{thm01}--\texttt{thm08} (pairwise dominance, $N=2$ const, tracial max all $N\ge 3$, $>-\tfrac{1}{2}$, $p_c(3..5)$) & \textbf{Suite~2:} Exact rational Cartan inertia vs.\ formula across $11$ states ($N=2..10$), hierarchical collapse $<-\tfrac{498}{1000}$ \\
+Thm~\ref{thm:nqubit} ($\Lcal_{a,b}^{\otimes n}$ \& Ising $Q_2$) & \texttt{thm09}--\texttt{thm12} (all-$k$ PSD det identity, Cartan threshold, $n2^{n-1}$ crossover, Ising $Q_2$) & \textbf{Suite~3:} Exact $2^n\times 2^n$ ABSM inertia for $n=1..4$ across critical/crossover ratios + Ising $Q_2$ ($b/a=1..5$) \\
+Thm~\ref{thm:chiral} (Chiral $\vec{C}_n$) & \texttt{thm13}--\texttt{thm15} ($\vec{C}_3$ decay, $\vec{C}_4$ quadratic collapse, all-$n\ge 5$ rank-$1$ flatness) & \textbf{Suite~4:} Exact $\Tr,\det$ and inertia for $\vec{C}_3..\vec{C}_8$ at $p\in\{\tfrac{1}{2},\tfrac{3}{5},\tfrac{3}{4},\tfrac{9}{10},1\}$ \\
+Thm~\ref{thm:wf4} ($W(F_4)$ thermal bridge \& $F_4(z)$) & \texttt{thm16}--\texttt{thm22} ($Q_{\mathrm{vec}}$ matrix det, $z_c(\infty)=\tfrac{9}{13}$, $g=\tfrac{27}{10}$ and Glauber $g^*$ brackets, $14$D scalars) & \textbf{Suite~5:} Exact $14$D rational eigenvector check, $14\times 14$ $LDL^T$ inertia flips $(14,0,0)\!\to\!(11,3,0)$, $z\!\leftrightarrow\! 1/z$ duality, full $F_4(z)$ enhancement \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Open Problems}\label{sec:open}
+
+The Universal Asymmetric BSM Master Equation (Theorem~\ref{thm:absm}) reveals that the complete Bakry--\'Emery curvature $\kcb$ is remarkably sensitive to non-traciality: even on the simplest thermal heat-bath semigroup $\Lcal_\sigma$ or on two completely uncoupled thermal qubits $\Lcal_{a,b}^{\otimes 2}$, quantum nonlocal coherence drives $\kcb$ strictly negative while classical Bakry--\'Emery curvature and the spectral gap remain uniformly bounded away from zero. Three concrete open problems arise naturally:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{KMS-Gradient vs.\ Complete Bakry--\'Emery Separation:} Compare our exact negative-curvature regimes on $\Lcal_\sigma$ and $\Lcal_{a,b}^{\otimes n}$ against the optimal Carlen--Maas / Datta--Rouz\'e modified logarithmic Sobolev constant $\alpha_{\mathrm{CMLSI}}$ and KMS-geodesic Ricci curvature $\kappa_{\mathrm{ent}}$~\cite{CarlenMaas2017,CarlenMaas2020,DattaRouze2020}, where $\Lcal_\sigma$ is known to retain strictly positive entropic curvature.
+\item \textbf{Interacting Thermal Ising Lattices $Q_n(\beta)$ ($n\ge 3$):} Determine the exact thermodynamic scaling of $\beta_c(Q_n)$ for nearest-neighbor Ising--Glauber rings and $d$-dimensional lattices, and test whether the $1\times 1$ coherence crossover persists in the thermodynamic limit.
+\item \textbf{Non-Diagonal Bohr-Frequency Davies Semigroups:} Extend the asymmetric Choi block reduction beyond diagonal-basis generators to general Davies semigroups with degenerate Bohr frequencies and non-commuting jump operators.
+\end{enumerate}
+
+\begin{thebibliography}{10}
+\bibitem{BakryEmery1985} D.~Bakry and M.~\'Emery, \emph{Diffusions hypercontractives}, S\'eminaire de Probabilit\'es XIX, Lecture Notes in Math.\ \textbf{1123}, Springer (1985), 177--206.
+\bibitem{BrannanGaoJunge2022} M.~Brannan, L.~Gao, and M.~Junge, \emph{Complete logarithmic Sobolev inequalities via Ricci curvature bounded below}, Adv.\ Math.\ \textbf{394} (2022), 108129.
+\bibitem{CarlenMaas2017} E.~A.~Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.\ Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+\bibitem{CarlenMaas2020} E.~A.~Carlen and J.~Maas, \emph{Non-commutative calculus, optimal transport and functional inequalities in dissipative quantum systems}, J.\ Stat.\ Phys.\ \textbf{178} (2020), 319--378.
+\bibitem{DattaRouze2020} N.~Datta and C.~Rouz\'e, \emph{Relating relative entropy, optimal transport and Fisher information: a quantum HWI inequality}, Ann.\ Henri Poincar\'e \textbf{21} (2020), 2115--2150.
+\bibitem{LiJungeLaRacuente2020} H.~Li, M.~Junge, and N.~LaRacuente, \emph{Graph H\"ormander systems and complete Bakry--\'Emery curvature}, arXiv:2006.14578 (2020).
+\bibitem{WirthZhang2021} M.~Wirth and H.~Zhang, \emph{Curvature-dimension conditions for symmetric quantum Markov semigroups}, Ann.\ Henri Poincar\'e \textbf{24} (2023), 717--750.
+\bibitem{WirthZhang2023} M.~Wirth and H.~Zhang, \emph{Complete gradient estimates of quantum Markov semigroups}, Commun.\ Math.\ Phys.\ \textbf{387} (2021), 761--791.
+\bibitem{ErikssonC18} L.~Eriksson, \emph{The Nonlocal Quantum Bochner--Sherman--Morrison Formula for Davies Graphs, Exponential Hypercube Collapse, Exact $D_4$ Root-System Curvature, and Minimal-Dimension Positive Healing}, AIRR \texttt{ARR-2026-598NVGA40Z8Z980X} (2026).
+\bibitem{ErikssonC19} L.~Eriksson, \emph{Complete Cartan--Killing Classification of Complete Bakry--\'Emery Curvature Across All Nine Irreducible Root Systems and the Deligne Exceptional Taylor-Graph Law}, AIRR \texttt{ARR-2026-74AQQY7PQ69B2A2F} (2026).
+\bibitem{ErikssonC23} L.~Eriksson, \emph{Closing the Cartan--Killing Quantum Ricci Classification and the Chevalley Sign Dichotomy: Unconditional All-Rank Global Equality for $B_n$ and $C_n$, Structure-Constant Collapse, and Self-Dual $W(F_4)$ RG-Bridge Optimality}, AIRR \texttt{ARR-2026-1YEPNQ1A288J6A8S} (2026).
+\end{thebibliography}
+
+\end{document}
